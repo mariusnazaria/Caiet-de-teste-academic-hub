@@ -7,17 +7,17 @@
   const byId = {};
   EX.forEach(e => (byId[e.id] = e));
 
-  const POS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10a', '10b', '10c', '11', '12'];
+  const POS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
   const NPOS = POS.length;
   const SECTIONS = [
     { pos: ['1', '2', '3', '4', '5'], name: 'Algebră' },
     { pos: ['6', '7', '8'], name: 'Geometrie' },
-    { pos: ['9', '10a', '10b', '10c'], name: 'Analiză matematică' },
+    { pos: ['9', '10'], name: 'Analiză matematică' },
     { pos: ['11', '12'], name: 'Elemente de combinatorică. Binomul lui Newton. Elemente de teoria probabilităților și statistică matematică' }
   ];
   const secOf = p => SECTIONS.find(s => s.pos.includes(p));
-  const posLabel = p => (p.startsWith('10') ? '10' + p[2] : p);
-  const posTitle = p => (p.startsWith('10') ? '10 ' + p[2] + ')' : p);
+  const posLabel = p => p;
+  const posTitle = p => (p === '10' ? '10 (a, b, c)' : p);
   const TOPIC_ORDER = [
     'Puteri și radicali', 'Numere complexe', 'Polinoame', 'Matrice și determinanți', 'Raționale', 'Iraționale',
     'Exponențiale', 'Logaritmi', 'Trigonometrie',
@@ -44,7 +44,12 @@
     const seen = new Set();
     s.tests.forEach(t => {
       const old = t.slots, slots = {};
-      const get = p => (Array.isArray(old) ? old[+p] : old && old[p]);
+      const get = p => {
+        if (Array.isArray(old)) return old[+p];
+        if (!old) return null;
+        if (p === '10' && !old['10']) { const x = old['10a'] || old['10b'] || old['10c']; return x ? x.replace(/-10[abc]$/, '-10') : null; }
+        return old[p];
+      };
       POS.forEach(p => {
         const x = get(p);
         if (x && byId[x] && byId[x].item === p && !seen.has(x)) { slots[p] = x; seen.add(x); }
@@ -119,11 +124,13 @@
   function exHtml(e, opts) {
     opts = opts || {};
     let h = '<div class="txt">' + e.text + '</div>';
+    if (e.subs) h += '<ol class="subs">' + e.subs.map((s, i) => '<li><b>' + 'abc'[i] + ')</b> ' + s + '</li>').join('') + '</ol>';
     if (e.fig) h += '<img class="fig" src="' + e.fig + '" alt="Desen" loading="lazy">';
     if (opts.ans) h += ansHtml(e);
     return h;
   }
   function ansHtml(e) {
+    if (e.subs) return '<div class="ans"><b>Răspuns:</b> ' + e.ans.map((a, i) => '<div>' + 'abc'[i] + ') ' + a + '</div>').join('') + '</div>';
     return '<div class="ans"><b>Răspuns:</b> ' + e.ans + '</div>';
   }
   const shortSrc = e => (e.src === 'C' ? e.srcLabel : 'sursa: Testul ' + e.src);
@@ -412,25 +419,25 @@
   }
   function buildRows(t) {
     const rows = [];
-    let prevStem = null, tenNumShown = false;
     SECTIONS.forEach(sec => {
       const present = sec.pos.filter(p => t.slots[p]);
       if (!present.length) return;
       rows.push({ type: 'sec', html: esc(sec.name.toUpperCase()) });
       present.forEach(p => {
         const e = byId[t.slots[p]];
-        let num = p + '.', body = e.text;
-        if (p.startsWith('10')) {
-          num = tenNumShown ? '' : '10.'; tenNumShown = true;
-          const L = p[2] + ') ';
-          body = (e.stem === prevStem ? '' : e.stem + '<br>') + L + e.sub;
-          prevStem = e.stem;
+        if (e.subs) {
+          e.subs.forEach((sub, k) => {
+            const body = (k === 0 ? e.text + '<br>' : '') + 'abc'[k] + ') ' + sub;
+            rows.push({ type: 'item', num: k === 0 ? p + '.' : '', pts: 8, min: 255,
+              html: '<div class="q">' + body + '</div><div class="rz">Rezolvare:</div><div class="sp"></div><div class="rs"><i>Răspuns:</i> <span class="ln"></span>.</div>' });
+          });
+          return;
         }
-        let h = '<div class="q">' + body + '</div>';
+        let h = '<div class="q">' + e.text + '</div>';
         if (e.fig) h += '<img class="qf" src="' + e.fig + '" alt="">';
         h += '<div class="rz">Rezolvare:</div><div class="sp"></div>';
         h += '<div class="rs"><i>Răspuns:</i> <span class="ln"></span>.</div>';
-        rows.push({ type: 'item', num, html: h, pts: pointsOf(p), min: pointsOf(p) === 5 ? 150 : 255 });
+        rows.push({ type: 'item', num: p + '.', html: h, pts: pointsOf(p), min: pointsOf(p) === 5 ? 150 : 255 });
       });
     });
     return rows;
@@ -490,7 +497,12 @@
       if (S.showAns) {
         const pg = newPage();
         let h = '<div class="ansp"><h2>Răspunsuri — ' + esc(t.name) + '</h2><ol>';
-        POS.forEach(p => { const id = t.slots[p]; if (id) h += '<li><b>' + (p.startsWith('10') ? '10. ' + p[2] + ')' : p + '.') + '</b> ' + byId[id].ans + '</li>'; });
+        POS.forEach(p => {
+          const id = t.slots[p]; if (!id) return;
+          const e = byId[id];
+          if (e.subs) e.ans.forEach((a, k) => { h += '<li><b>' + p + '. ' + 'abc'[k] + ')</b> ' + a + '</li>'; });
+          else h += '<li><b>' + p + '.</b> ' + e.ans + '</li>';
+        });
         h += '</ol></div><div class="pn">' + pageNo + '</div>';
         pg.innerHTML = h;
       }

@@ -2,7 +2,7 @@
 
 Site pentru alcătuirea testelor de bacalaureat la matematică (profil real) din colecția de exerciții a cărții „Academic Hub — teste finale” (40 de teste) plus 96 de probleme de nivel B din caietul de geometrie cl. 12.
 
-- **Colecție**: pozițiile 1–9, 10a, 10b, 10c, 11, 12, fiecare grupată pe teme, cu nivelul și răspunsul. Toate problemele de geometrie au desen (folderul `figs/`).
+- **Colecție**: pozițiile 1–12 (la 10 se alege funcția cu subpunctele a, b, c dintr-o dată), fiecare grupată pe teme, cu nivelul și răspunsul. Toate problemele de geometrie au desen (folderul `figs/`).
 - **Un click** pe un exercițiu îl pune în testul curent, pe poziția lui.
 - Până la **40 de teste**; la un test nou se aleg doar exercițiile rămase.
 - Un exercițiu poate fi **mutat sau schimbat** cu exercițiul de pe aceeași poziție din alt test.

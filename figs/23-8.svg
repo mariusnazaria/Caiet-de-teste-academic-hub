@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 215" width="300" height="215" font-family="Inter,Arial,sans-serif">
+<polygon points="26.0,189.0 274.0,189.0 103.9,26.0" fill="none" stroke="#1b1f17" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="26.0" y1="189.0" x2="144.7" y2="65.1" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="274.0" y1="189.0" x2="72.2" y2="92.4" stroke="#3f8f00" stroke-width="2" stroke-linecap="round"/>
+<polyline points="141.3,68.7 137.7,65.2 141.1,61.6" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<polyline points="76.7,94.6 78.8,90.1 74.3,87.9" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<path d="M113.9,112.4 A11.0,11.0 0 0 1 96.3,115.6" fill="none" stroke="#3f8f00" stroke-width="1.3"/>
+<text x="108.1" y="134.3" font-size="11.5" fill="#3f8f00" text-anchor="middle" font-weight="600">120°</text>
+<text x="150.0" y="204.0" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">21 cm</text>
+<text x="15.9" y="200.5" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="285.0" y="198.8" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+<text x="103.9" y="19.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">C</text>
+<text x="156.7" y="70.1" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">N</text>
+<text x="60.2" y="97.4" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">M</text>
+<text x="103.9" y="124.6" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">P</text>
+</svg>

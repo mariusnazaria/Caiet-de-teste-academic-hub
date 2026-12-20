@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 267 230" width="267" height="230" font-family="Inter,Arial,sans-serif">
+<path d="M26.0,169.5 A107.7,34.5 0 0 0 241.3,169.5" fill="none" stroke="#1b1f17" stroke-width="1.6"/>
+<path d="M26.0,169.5 A107.7,34.5 0 0 1 241.3,169.5" fill="none" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M97.8,73.8 A35.9,11.5 0 0 0 169.5,73.8" fill="none" stroke="#3f8f00" stroke-width="1.6"/>
+<path d="M97.8,73.8 A35.9,11.5 0 0 1 169.5,73.8" fill="none" stroke="#3f8f00" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="26.0" y1="169.5" x2="133.7" y2="26.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="241.3" y1="169.5" x2="133.7" y2="26.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="133.7" y1="169.5" x2="133.7" y2="26.0" stroke="#3f8f00" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<circle cx="133.7" cy="169.5" r="2.6" fill="#1b1f17"/>
+<text x="252.3" y="101.8" font-size="12" fill="#3f8f00" text-anchor="start" font-weight="600"></text>
+<text x="187.5" y="182.5" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">9 cm</text>
+<text x="152.8" y="46.7" font-size="12.5" fill="#3f8f00" text-anchor="middle">h/3</text>
+<text x="133.7" y="19.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">V</text>
+<text x="133.7" y="186.5" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">O</text>
+<text x="121.7" y="78.8" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">O₁</text>
+</svg>

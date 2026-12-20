@@ -1,8 +1,8 @@
 # Generator de teste BAC — Academic Hub
 
-Site pentru alcătuirea testelor de bacalaureat la matematică (profil real) din colecția de 480 de exerciții a cărții „Academic Hub — teste finale” (40 de teste × 12 itemi).
+Site pentru alcătuirea testelor de bacalaureat la matematică (profil real) din colecția de exerciții a cărții „Academic Hub — teste finale” (40 de teste) plus 96 de probleme de nivel B din caietul de geometrie cl. 12.
 
-- **Colecție**: exercițiile 1–12, fiecare grupat pe teme, cu nivelul (ușor / standard / avansat) și răspunsul.
+- **Colecție**: pozițiile 1–9, 10a, 10b, 10c, 11, 12, fiecare grupată pe teme, cu nivelul și răspunsul. Toate problemele de geometrie au desen (folderul `figs/`).
 - **Un click** pe un exercițiu îl pune în testul curent, pe poziția lui.
 - Până la **40 de teste**; la un test nou se aleg doar exercițiile rămase.
 - Un exercițiu poate fi **mutat sau schimbat** cu exercițiul de pe aceeași poziție din alt test.

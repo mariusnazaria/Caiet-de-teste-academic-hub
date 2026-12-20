@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219 230" width="219" height="230" font-family="Inter,Arial,sans-serif">
+<polygon points="26.0,177.2 193.5,177.2 133.7,33.7 85.8,33.7" fill="rgba(88,202,0,0.10)" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M26.0,177.2 A83.7,26.8 0 0 0 193.5,177.2" fill="none" stroke="#1b1f17" stroke-width="1.6"/>
+<path d="M26.0,177.2 A83.7,26.8 0 0 1 193.5,177.2" fill="none" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M85.8,33.7 A23.9,7.7 0 0 0 133.7,33.7" fill="none" stroke="#1b1f17" stroke-width="1.6"/>
+<path d="M85.8,33.7 A23.9,7.7 0 0 1 133.7,33.7" fill="none" stroke="#1b1f17" stroke-width="1.6"/>
+<line x1="26.0" y1="177.2" x2="85.8" y2="33.7" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="193.5" y1="177.2" x2="133.7" y2="33.7" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="109.7" y1="177.2" x2="109.7" y2="33.7" stroke="#3f8f00" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="26.0" y1="177.2" x2="193.5" y2="177.2" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="85.8" y1="33.7" x2="133.7" y2="33.7" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<text x="67.9" y="199.2" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">14 cm</text>
+<text x="109.7" y="28.7" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">4 cm</text>
+<text x="173.7" y="105.2" font-size="12" fill="#3f8f00" text-anchor="start" font-weight="600">13 cm</text>
+<text x="16.9" y="190.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="202.6" y="190.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+<text x="137.5" y="27.3" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">C</text>
+<text x="82.0" y="27.3" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">D</text>
+</svg>

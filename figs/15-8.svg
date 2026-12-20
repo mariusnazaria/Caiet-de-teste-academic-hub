@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 151" width="300" height="151" font-family="Inter,Arial,sans-serif">
+<polygon points="121.4,125.1 197.7,26.0 274.0,26.0 216.8,125.1" fill="rgba(88,202,0,0.10)" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<polygon points="26.0,125.1 83.2,26.0 274.0,26.0 216.8,125.1" fill="none" stroke="#1b1f17" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="26.0" y1="125.1" x2="197.7" y2="26.0" stroke="#3f8f00" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="197.7" y1="26.0" x2="121.4" y2="125.1" stroke="#3f8f00" stroke-width="1.8" stroke-linecap="round"/>
+<text x="45.1" y="74.1" font-size="12" fill="#3f8f00" text-anchor="end" font-weight="600">6 cm</text>
+<text x="178.6" y="18.0" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">10 cm</text>
+<text x="14.7" y="134.3" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="73.2" y="24.5" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+<text x="285.0" y="26.2" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">C</text>
+<text x="225.8" y="138.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">D</text>
+<text x="197.7" y="19.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">K</text>
+<text x="121.4" y="142.1" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">M</text>
+</svg>

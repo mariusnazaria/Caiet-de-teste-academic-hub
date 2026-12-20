@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 183" width="300" height="183" font-family="Inter,Arial,sans-serif">
+<circle cx="91.3" cy="91.3" r="65.3" fill="none" stroke="#1b1f17" stroke-width="1.6"/>
+<line x1="274.0" y1="91.3" x2="114.6" y2="30.3" stroke="#3f8f00" stroke-width="2" stroke-linecap="round"/>
+<line x1="91.3" y1="91.3" x2="114.6" y2="30.3" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="274.0" y1="91.3" x2="47.3" y2="43.1" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<polyline points="112.8,35.0 117.5,36.8 119.2,32.1" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<circle cx="91.3" cy="91.3" r="2.6" fill="#1b1f17"/>
+<text x="286.0" y="96.3" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">M</text>
+<text x="114.6" y="23.3" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">T</text>
+<text x="91.3" y="108.3" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">O</text>
+<text x="151.1" y="58.1" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="35.3" y="48.1" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 230" width="225" height="230" font-family="Inter,Arial,sans-serif">
+<path d="M26.0,176.2 A86.7,27.8 0 0 0 199.5,176.2" fill="none" stroke="#1b1f17" stroke-width="1.6"/>
+<path d="M26.0,176.2 A86.7,27.8 0 0 1 199.5,176.2" fill="none" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="26.0" y1="176.2" x2="112.7" y2="26.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="199.5" y1="176.2" x2="112.7" y2="26.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="112.7" y1="176.2" x2="112.7" y2="26.0" stroke="#3f8f00" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<circle cx="112.7" cy="176.2" r="2.6" fill="#1b1f17"/>
+<text x="156.1" y="189.2" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">R</text>
+<text x="163.9" y="100.6" font-size="12" fill="#3f8f00" text-anchor="start" font-weight="600">l</text>
+<text x="112.7" y="19.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">V</text>
+<text x="112.7" y="193.2" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">O</text>
+</svg>

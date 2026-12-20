@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 286 230" width="286" height="230" font-family="Inter,Arial,sans-serif">
+<polygon points="26.0,166.5 260.2,166.5 143.1,26.0" fill="rgba(88,202,0,0.10)" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M26.0,166.5 A117.1,37.5 0 0 0 260.2,166.5" fill="none" stroke="#1b1f17" stroke-width="1.6"/>
+<path d="M26.0,166.5 A117.1,37.5 0 0 1 260.2,166.5" fill="none" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="26.0" y1="166.5" x2="143.1" y2="26.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="260.2" y1="166.5" x2="143.1" y2="26.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="143.1" y1="166.5" x2="143.1" y2="26.0" stroke="#3f8f00" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="26.0" y1="166.5" x2="260.2" y2="166.5" stroke="#3f8f00" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="143.1" cy="166.5" r="2.6" fill="#1b1f17"/>
+<text x="201.7" y="179.5" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">5 cm</text>
+<text x="143.1" y="19.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">V</text>
+<text x="143.1" y="183.5" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">O</text>
+<text x="14.0" y="171.5" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="272.2" y="171.5" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+</svg>

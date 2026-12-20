@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 183 230" width="183" height="230" font-family="Inter,Arial,sans-serif">
+<path d="M26.0,183.1 A65.4,20.9 0 0 0 156.9,183.1" fill="none" stroke="#1b1f17" stroke-width="1.6"/>
+<path d="M26.0,183.1 A65.4,20.9 0 0 1 156.9,183.1" fill="none" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="26.0" y1="183.1" x2="91.4" y2="26.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="156.9" y1="183.1" x2="91.4" y2="26.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="91.4" y1="183.1" x2="91.4" y2="26.0" stroke="#3f8f00" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<circle cx="91.4" cy="183.1" r="2.6" fill="#1b1f17"/>
+<text x="133.4" y="104.7" font-size="12" fill="#3f8f00" text-anchor="start" font-weight="600">13 cm</text>
+<text x="91.4" y="19.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">V</text>
+<text x="91.4" y="200.1" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">O</text>
+</svg>

@@ -7,48 +7,53 @@
   const byId = {};
   EX.forEach(e => (byId[e.id] = e));
 
+  const POS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10a', '10b', '10c', '11', '12'];
+  const NPOS = POS.length;
   const SECTIONS = [
-    { from: 1, to: 5, name: 'Algebră' },
-    { from: 6, to: 8, name: 'Geometrie' },
-    { from: 9, to: 10, name: 'Analiză matematică' },
-    { from: 11, to: 12, name: 'Elemente de combinatorică. Binomul lui Newton. Elemente de teoria probabilităților și statistică matematică' }
+    { pos: ['1', '2', '3', '4', '5'], name: 'Algebră' },
+    { pos: ['6', '7', '8'], name: 'Geometrie' },
+    { pos: ['9', '10a', '10b', '10c'], name: 'Analiză matematică' },
+    { pos: ['11', '12'], name: 'Elemente de combinatorică. Binomul lui Newton. Elemente de teoria probabilităților și statistică matematică' }
   ];
-  const secOf = it => SECTIONS.find(s => it >= s.from && it <= s.to);
+  const secOf = p => SECTIONS.find(s => s.pos.includes(p));
+  const posLabel = p => (p.startsWith('10') ? '10' + p[2] : p);
+  const posTitle = p => (p.startsWith('10') ? '10 ' + p[2] + ')' : p);
   const TOPIC_ORDER = [
     'Puteri și radicali', 'Numere complexe', 'Polinoame', 'Matrice și determinanți', 'Raționale', 'Iraționale',
     'Exponențiale', 'Logaritmi', 'Trigonometrie',
-    'Triunghiuri', 'Patrulatere', 'Cerc', 'Poliedre', 'Corpuri de rotație',
+    'Triunghiuri', 'Patrulatere', 'Poligoane regulate', 'Cerc', 'Poliedre', 'Corpuri de rotație',
     'Șiruri', 'Progresii', 'Proprietățile funcțiilor',
     'Funcții raționale', 'Funcții iraționale', 'Funcții exponențiale', 'Funcții logaritmice', 'Funcții trigonometrice',
     'Numere și coduri', 'Litere și fișe', 'Zaruri și monede', 'Grupări și repartizări', 'Evenimente independente', 'Probabilitate geometrică',
     'Sume de coeficienți', 'Raportul coeficienților', 'Termeni și coeficienți', 'Termeni raționali/iraționali'
   ];
-  const LEVELS = { u: 'ușor', s: 'standard', a: 'avansat' };
-  const levelOf = src => (src <= 10 ? 'u' : src <= 30 ? 's' : 'a');
+  const LEVELS = { u: 'ușor', s: 'standard', a: 'avansat', B: 'caiet, nivel B' };
 
   /* ---------- state ---------- */
   function uid() { return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-  function blankTest(name) { return { id: uid(), name, slots: Array(13).fill(null) }; }
+  function blankTest(name) { return { id: uid(), name, slots: {} }; }
   function load() {
     try {
       const s = JSON.parse(localStorage.getItem(KEY));
       if (s && Array.isArray(s.tests) && s.tests.length) return clean(s);
     } catch (e) { /* ignore */ }
     const t = blankTest('Testul 1');
-    return { tests: [t], active: t.id, item: 1, hideUsed: true, level: 'all', tab: 'col', showAns: false };
+    return { tests: [t], active: t.id, item: '1', hideUsed: true, level: 'all', tab: 'col', showAns: false };
   }
   function clean(s) {
     const seen = new Set();
     s.tests.forEach(t => {
-      if (!Array.isArray(t.slots) || t.slots.length !== 13) t.slots = Array(13).fill(null);
-      for (let i = 1; i <= 12; i++) {
-        const x = t.slots[i];
-        if (!x || !byId[x] || byId[x].item !== i || seen.has(x)) t.slots[i] = null; else seen.add(x);
-      }
+      const old = t.slots, slots = {};
+      const get = p => (Array.isArray(old) ? old[+p] : old && old[p]);
+      POS.forEach(p => {
+        const x = get(p);
+        if (x && byId[x] && byId[x].item === p && !seen.has(x)) { slots[p] = x; seen.add(x); }
+      });
+      t.slots = slots;
     });
     s.tests = s.tests.slice(0, MAX_TESTS);
     if (!s.tests.find(t => t.id === s.active)) s.active = s.tests[0].id;
-    s.item = s.item >= 1 && s.item <= 12 ? s.item : 1;
+    s.item = POS.includes(String(s.item)) ? String(s.item) : '1';
     s.level = s.level || 'all';
     s.tab = s.tab || 'col';
     return s;
@@ -57,10 +62,10 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
   const T = id => S.tests.find(t => t.id === id);
   const active = () => T(S.active) || S.tests[0];
-  const filled = t => t.slots.filter(Boolean).length;
+  const filled = t => POS.filter(p => t.slots[p]).length;
   function usage() {
     const u = {};
-    S.tests.forEach(t => t.slots.forEach(x => { if (x) u[x] = t.id; }));
+    S.tests.forEach(t => POS.forEach(p => { const x = t.slots[p]; if (x) u[x] = t.id; }));
     return u;
   }
   function nextName() {
@@ -114,15 +119,14 @@
   function exHtml(e, opts) {
     opts = opts || {};
     let h = '<div class="txt">' + e.text + '</div>';
-    if (e.subs) h += '<ol class="subs">' + e.subs.map((s, i) => '<li><b>' + 'abc'[i] + ')</b>' + s + '</li>').join('') + '</ol>';
+    if (e.fig) h += '<img class="fig" src="' + e.fig + '" alt="Desen" loading="lazy">';
     if (opts.ans) h += ansHtml(e);
     return h;
   }
   function ansHtml(e) {
-    if (e.subs) return '<div class="ans"><b>Răspuns:</b> ' + e.ans.map((a, i) => '<div>' + 'abc'[i] + ') ' + a + '</div>').join('') + '</div>';
     return '<div class="ans"><b>Răspuns:</b> ' + e.ans + '</div>';
   }
-  const shortSrc = e => 'sursa: Testul ' + e.src;
+  const shortSrc = e => (e.src === 'C' ? e.srcLabel : 'sursa: Testul ' + e.src);
 
   /* ---------- actions ---------- */
   function addToActive(id) {
@@ -131,19 +135,20 @@
     t.slots[it] = id;
     save(); renderAll();
     const next = firstEmpty(t, it);
-    const msg = prev ? 'Ex. ' + it + ' înlocuit în ' + t.name : 'Ex. ' + it + ' adăugat în ' + t.name;
-    if (next) toast(msg, 'Ex. ' + next + ' →', () => goItem(next));
-    else if (filled(t) === 12) toast(t.name + ' este complet (12/12)', 'Vezi testul', () => setTab('test'));
+    const msg = prev ? 'Ex. ' + posLabel(it) + ' înlocuit în ' + t.name : 'Ex. ' + posLabel(it) + ' adăugat în ' + t.name;
+    if (next) toast(msg, 'Ex. ' + posLabel(next) + ' →', () => goItem(next));
+    else if (filled(t) === NPOS) toast(t.name + ' este complet (' + NPOS + '/' + NPOS + ')', 'Vezi testul', () => setTab('test'));
     else toast(msg);
   }
   function firstEmpty(t, after) {
-    for (let k = 1; k <= 12; k++) { const i = ((after - 1 + k) % 12) + 1; if (!t.slots[i]) return i; }
+    const i0 = POS.indexOf(after);
+    for (let k = 1; k <= NPOS; k++) { const p = POS[(i0 + k) % NPOS]; if (!t.slots[p]) return p; }
     return null;
   }
   function removeFromTest(t, it) {
     const id = t.slots[it];
-    t.slots[it] = null; save(); renderAll();
-    toast('Ex. ' + it + ' scos din ' + t.name, 'Anulează', () => { if (!usage()[id]) { t.slots[it] = id; save(); renderAll(); } });
+    delete t.slots[it]; save(); renderAll();
+    toast('Ex. ' + posLabel(it) + ' scos din ' + t.name, 'Anulează', () => { if (!usage()[id] && !t.slots[it]) { t.slots[it] = id; save(); renderAll(); } });
   }
   // mută exercițiul `id` în testul `targetId`; dacă acolo e deja un exercițiu pe aceeași poziție, le schimbă între ele
   function moveTo(id, targetId) {
@@ -151,14 +156,14 @@
     if (!from || !to || from === to) return;
     const other = to.slots[it];
     to.slots[it] = id;
-    from.slots[it] = other || null;
+    if (other) from.slots[it] = other; else delete from.slots[it];
     save(); renderAll();
-    toast(other ? 'Schimbat: ex. ' + it + ' între ' + from.name + ' și ' + to.name : 'Ex. ' + it + ' mutat în ' + to.name);
+    toast(other ? 'Schimbat: ex. ' + posLabel(it) + ' între ' + from.name + ' și ' + to.name : 'Ex. ' + posLabel(it) + ' mutat în ' + to.name);
   }
   function newTest() {
     if (S.tests.length >= MAX_TESTS) { toast('Ai atins limita de ' + MAX_TESTS + ' de teste'); return; }
     const t = blankTest(nextName());
-    S.tests.push(t); S.active = t.id; S.item = 1; S.tab = 'col';
+    S.tests.push(t); S.active = t.id; S.item = '1'; S.tab = 'col';
     save(); renderAll();
     toast(t.name + ' creat — alege exercițiile din cele rămase');
   }
@@ -168,13 +173,14 @@
 
   function randomFill(t) {
     const u = usage(); let n = 0;
-    for (let i = 1; i <= 12; i++) {
-      if (t.slots[i]) continue;
-      const free = EX.filter(e => e.item === i && !u[e.id] && (S.level === 'all' || levelOf(e.src) === S.level));
-      if (!free.length) continue;
+    POS.forEach(p => {
+      if (t.slots[p]) return;
+      let free = EX.filter(e => e.item === p && !u[e.id] && (S.level === 'all' || e.lvl === S.level));
+      if (!free.length) free = EX.filter(e => e.item === p && !u[e.id]);
+      if (!free.length) return;
       const pick = free[Math.floor(Math.random() * free.length)];
-      t.slots[i] = pick.id; u[pick.id] = t.id; n++;
-    }
+      t.slots[p] = pick.id; u[pick.id] = t.id; n++;
+    });
     save(); renderAll();
     toast(n ? 'Am completat ' + n + ' poziții libere' : 'Nu mai sunt exerciții libere pentru pozițiile goale');
   }
@@ -197,23 +203,23 @@
   /* ---------- header ---------- */
   function renderHeader() {
     const t = active();
-    $('#testPicker').innerHTML = '<span>' + esc(t.name) + '</span><small>' + filled(t) + '/12</small>';
+    $('#testPicker').innerHTML = '<span>' + esc(t.name) + '</span><small>' + filled(t) + '/' + NPOS + '</small>';
     $('#newTestBtn').disabled = S.tests.length >= MAX_TESTS;
     const pills = $('#pills'); pills.innerHTML = '';
-    for (let i = 1; i <= 12; i++) {
+    POS.forEach(p => {
       const b = document.createElement('button');
-      b.className = 'pill' + (t.slots[i] ? ' on' : '') + (S.tab === 'col' && S.item === i ? ' cur' : '');
-      b.textContent = i;
-      b.title = t.slots[i] ? 'Ex. ' + i + ' ales' : 'Ex. ' + i + ' liber';
-      b.onclick = () => goItem(i);
+      b.className = 'pill' + (t.slots[p] ? ' on' : '') + (S.tab === 'col' && S.item === p ? ' cur' : '');
+      b.textContent = posLabel(p);
+      b.title = t.slots[p] ? 'Ex. ' + posLabel(p) + ' ales' : 'Ex. ' + posLabel(p) + ' liber';
+      b.onclick = () => goItem(p);
       pills.appendChild(b);
-    }
+    });
     document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab));
     ['col', 'test', 'all'].forEach(v => $('#view-' + v).classList.toggle('on', v === S.tab));
   }
   $('#testPicker').onclick = () => {
     sheet('Alege testul', S.tests.map(t => ({
-      label: t.name + (t.id === S.active ? '  ✓' : ''), sub: filled(t) + '/12 exerciții', accent: t.id === S.active,
+      label: t.name + (t.id === S.active ? '  ✓' : ''), sub: filled(t) + '/' + NPOS + ' exerciții', accent: t.id === S.active,
       run: () => setActive(t.id)
     })).concat(S.tests.length < MAX_TESTS ? [{ label: '+ Creează un test nou', run: newTest }] : []));
   };
@@ -225,13 +231,16 @@
   function renderCollection() {
     const v = $('#view-col'), t = active(), u = usage(), it = S.item;
     let h = '<div class="itemchips">';
-    for (let i = 1; i <= 12; i++) h += '<button class="chip' + (i === it ? ' on' : '') + '" data-item="' + i + '">Ex. ' + i + (t.slots[i] ? '<span class="ok">✓</span>' : '') + '</button>';
+    POS.forEach(p => { h += '<button class="chip' + (p === it ? ' on' : '') + '" data-item="' + p + '">Ex. ' + posLabel(p) + (t.slots[p] ? '<span class="ok">✓</span>' : '') + '</button>'; });
     h += '</div>';
     const all = EX.filter(e => e.item === it);
     const freeCount = all.filter(e => !u[e.id]).length;
-    h += '<div class="colhead"><div class="sec">' + esc(secOf(it).name.split('.')[0]) + '</div><h2>Exercițiul ' + it + (it === 10 ? ' (a, b, c)' : '') + '</h2></div>';
+    h += '<div class="colhead"><div class="sec">' + esc(secOf(it).name.split('.')[0]) + '</div><h2>Exercițiul ' + posTitle(it) + '</h2></div>';
     h += '<div class="filters">';
-    [['all', 'Toate'], ['u', 'Ușor'], ['s', 'Standard'], ['a', 'Avansat']].forEach(([k, l]) => {
+    const lv = [['all', 'Toate'], ['u', 'Ușor'], ['s', 'Standard'], ['a', 'Avansat']];
+    if (all.some(e => e.lvl === 'B')) lv.push(['B', 'Caiet geometrie (B)']);
+    if (S.level === 'B' && !all.some(e => e.lvl === 'B')) S.level = 'all';
+    lv.forEach(([k, l]) => {
       h += '<button class="fchip' + (S.level === k ? ' on' : '') + '" data-level="' + k + '">' + l + '</button>';
     });
     h += '<label class="toggle"><input type="checkbox" id="hideUsed"' + (S.hideUsed ? ' checked' : '') + '> Doar cele rămase</label></div>';
@@ -240,16 +249,16 @@
     const cur = t.slots[it];
     if (cur) h += '<div class="chosen">În ' + esc(t.name) + ' ai ales: <b>' + esc(byId[cur].topic) + '</b> · ' + shortSrc(byId[cur]) + '. Atinge alt exercițiu ca să-l înlocuiești.</div>';
 
-    const shown = all.filter(e => (S.level === 'all' || levelOf(e.src) === S.level) && (!S.hideUsed || !u[e.id] || u[e.id] === t.id));
+    const shown = all.filter(e => (S.level === 'all' || e.lvl === S.level) && (!S.hideUsed || !u[e.id] || u[e.id] === t.id));
     if (!shown.length) h += '<div class="empty">Nu a mai rămas niciun exercițiu cu filtrul ales.<br>Debifează „Doar cele rămase” ca să vezi și exercițiile folosite în alte teste.</div>';
     const groups = {};
     shown.forEach(e => (groups[e.topic] = groups[e.topic] || []).push(e));
     Object.keys(groups).sort((a, b) => TOPIC_ORDER.indexOf(a) - TOPIC_ORDER.indexOf(b)).forEach(tp => {
       h += '<details class="topic" open><summary><span>' + esc(tp) + '</span><span class="cnt">' + groups[tp].length + '</span></summary>';
-      groups[tp].sort((a, b) => a.src - b.src).forEach(e => {
+      groups[tp].sort((a, b) => (a.src === 'C') - (b.src === 'C') || (a.src === 'C' ? 0 : a.src - b.src)).forEach(e => {
         const where = u[e.id];
         const cls = where === t.id ? ' inactive' : where ? ' other' : '';
-        const lv = levelOf(e.src);
+        const lv = e.lvl;
         let status = '';
         if (where === t.id) status = '<span class="status in">✓ În testul curent</span>';
         else if (where) status = '<span class="status oth">În ' + esc(T(where).name) + '</span>';
@@ -260,7 +269,7 @@
       h += '</details>';
     });
     v.innerHTML = h;
-    v.querySelectorAll('.chip').forEach(b => (b.onclick = () => goItem(+b.dataset.item)));
+    v.querySelectorAll('.chip').forEach(b => (b.onclick = () => goItem(b.dataset.item)));
     v.querySelectorAll('.fchip').forEach(b => (b.onclick = () => { S.level = b.dataset.level; save(); renderCollection(); }));
     v.querySelector('#hideUsed').onchange = ev => { S.hideUsed = ev.target.checked; save(); renderCollection(); };
     v.querySelectorAll('.ansbtn').forEach(b => (b.onclick = ev => {
@@ -274,15 +283,15 @@
     const t = active(), u = usage(), where = u[id], it = byId[id].item;
     if (!where) return addToActive(id);
     if (where === t.id) {
-      return sheet('Ex. ' + it + ' din ' + t.name, [
-        { label: 'Scoate-l din test', sub: 'Poziția ' + it + ' rămâne liberă', run: () => removeFromTest(t, it) },
+      return sheet('Ex. ' + posLabel(it) + ' din ' + t.name, [
+        { label: 'Scoate-l din test', sub: 'Poziția ' + posLabel(it) + ' rămâne liberă', run: () => removeFromTest(t, it) },
         { label: 'Mută-l / schimbă-l cu alt test', run: () => moveSheet(id) }
       ]);
     }
     const other = T(where);
     sheet('Exercițiul e deja în ' + other.name, [
-      { label: t.slots[it] ? 'Schimbă-l cu exercițiul ' + it + ' din ' + t.name : 'Mută-l în ' + t.name, accent: true,
-        sub: t.slots[it] ? 'Exercițiul tău actual de pe poziția ' + it + ' trece în ' + other.name : other.name + ' rămâne cu poziția ' + it + ' liberă',
+      { label: t.slots[it] ? 'Schimbă-l cu exercițiul ' + posLabel(it) + ' din ' + t.name : 'Mută-l în ' + t.name, accent: true,
+        sub: t.slots[it] ? 'Exercițiul tău actual de pe poziția ' + posLabel(it) + ' trece în ' + other.name : other.name + ' rămâne cu poziția ' + posLabel(it) + ' liberă',
         run: () => moveTo(id, t.id) },
       { label: 'Deschide ' + other.name, run: () => setActive(other.id, 'test') }
     ]);
@@ -291,35 +300,35 @@
     const from = T(usage()[id]), it = byId[id].item;
     const opts = S.tests.filter(x => x !== from).map(x => {
       const o = x.slots[it];
-      return { label: x.name, sub: o ? 'Schimbă cu ex. ' + it + ' de acolo (' + byId[o].topic + ', ' + shortSrc(byId[o]) + ')' : 'Poziția ' + it + ' e liberă — se mută', run: () => moveTo(id, x.id) };
+      return { label: x.name, sub: o ? 'Schimbă cu ex. ' + posLabel(it) + ' de acolo (' + byId[o].topic + ', ' + shortSrc(byId[o]) + ')' : 'Poziția ' + posLabel(it) + ' e liberă — se mută', run: () => moveTo(id, x.id) };
     });
     if (!opts.length) opts.push({ label: 'Creează întâi un alt test', disabled: true, run: () => {} });
-    sheet('Mută ex. ' + it + ' din ' + from.name + ' în…', opts);
+    sheet('Mută ex. ' + posLabel(it) + ' din ' + from.name + ' în…', opts);
   }
 
   /* ---------- current test ---------- */
   function renderTest() {
     const v = $('#view-test'), t = active(), n = filled(t);
-    let h = '<div class="testhead"><div><h2>' + esc(t.name) + '</h2><div class="hint">' + n + ' din 12 exerciții alese</div></div>' +
+    let h = '<div class="testhead"><div><h2>' + esc(t.name) + '</h2><div class="hint">' + n + ' din ' + NPOS + ' exerciții alese</div></div>' +
       '<div class="row"><button class="btn accent small" id="printBtn"' + (n ? '' : ' disabled') + '>Printează / PDF</button></div></div>';
-    h += '<div class="progress"><div style="width:' + (n / 12 * 100) + '%"></div></div>';
-    h += '<div class="row"><button class="btn small" id="fillBtn"' + (n === 12 ? ' disabled' : '') + '>Completează aleator ce lipsește</button>' +
+    h += '<div class="progress"><div style="width:' + (n / NPOS * 100) + '%"></div></div>';
+    h += '<div class="row"><button class="btn small" id="fillBtn"' + (n === NPOS ? ' disabled' : '') + '>Completează aleator ce lipsește</button>' +
       '<button class="btn small" id="renBtn">Redenumește</button>' +
       '<label class="toggle" style="margin-left:0"><input type="checkbox" id="ansT"' + (S.showAns ? ' checked' : '') + '> Arată răspunsurile</label>' +
       '<button class="btn small danger" id="delBtn" style="margin-left:auto">Șterge testul</button></div>';
     SECTIONS.forEach(sec => {
       h += '<div class="sechead">' + esc(sec.name) + '</div>';
-      for (let i = sec.from; i <= sec.to; i++) {
-        const id = t.slots[i];
+      sec.pos.forEach(i => {
+        const id = t.slots[i], L = posLabel(i);
         if (!id) {
-          h += '<div class="slot emptyslot"><div class="num">' + i + '</div><div class="body"><span>Niciun exercițiu ales</span><button class="btn small accent" data-pick="' + i + '">Alege ex. ' + i + '</button></div></div>';
+          h += '<div class="slot emptyslot"><div class="num">' + L + '</div><div class="body"><span>Niciun exercițiu ales</span><button class="btn small accent" data-pick="' + i + '">Alege ex. ' + L + '</button></div></div>';
         } else {
           const e = byId[id];
-          h += '<div class="slot"><div class="num">' + i + '</div><div class="body">' + exHtml(e, { ans: S.showAns }) +
+          h += '<div class="slot"><div class="num">' + L + '</div><div class="body">' + exHtml(e, { ans: S.showAns }) +
             '<div class="meta"><span>' + esc(e.topic) + '</span><span>' + shortSrc(e) + '</span></div>' +
             '<div class="acts"><button class="btn" data-pick="' + i + '">Alege altul</button><button class="btn" data-move="' + id + '">⇄ Alt test</button><button class="btn danger" data-rm="' + i + '">Scoate</button></div></div></div>';
         }
-      }
+      });
     });
     v.innerHTML = h;
     v.querySelector('#printBtn').onclick = () => printTests([t]);
@@ -327,27 +336,27 @@
     v.querySelector('#renBtn').onclick = () => renameTest(t);
     v.querySelector('#delBtn').onclick = () => deleteTest(t);
     v.querySelector('#ansT').onchange = ev => { S.showAns = ev.target.checked; save(); renderTest(); };
-    v.querySelectorAll('[data-pick]').forEach(b => (b.onclick = () => goItem(+b.dataset.pick)));
+    v.querySelectorAll('[data-pick]').forEach(b => (b.onclick = () => goItem(b.dataset.pick)));
     v.querySelectorAll('[data-move]').forEach(b => (b.onclick = () => moveSheet(b.dataset.move)));
-    v.querySelectorAll('[data-rm]').forEach(b => (b.onclick = () => removeFromTest(t, +b.dataset.rm)));
+    v.querySelectorAll('[data-rm]').forEach(b => (b.onclick = () => removeFromTest(t, b.dataset.rm)));
     math(v);
   }
 
   /* ---------- all tests ---------- */
   function renderAllTests() {
     const v = $('#view-all'), u = usage();
-    const used = Object.keys(u).length, complete = S.tests.filter(t => filled(t) === 12).length;
+    const used = Object.keys(u).length, complete = S.tests.filter(t => filled(t) === NPOS).length;
     let h = '<div class="testhead"><div><h2>Toate testele</h2><div class="hint">' + S.tests.length + ' din ' + MAX_TESTS + ' teste</div></div>' +
       '<button class="btn accent small" id="newT2"' + (S.tests.length >= MAX_TESTS ? ' disabled' : '') + '>+ Test nou</button></div>';
     h += '<div class="grid">';
     S.tests.forEach(t => {
-      h += '<button class="tcard' + (t.id === S.active ? ' cur' : '') + '" data-t="' + t.id + '"><h3>' + esc(t.name) + '</h3><small>' + filled(t) + '/12' + (filled(t) === 12 ? ' · complet' : '') + '</small><div class="mini">';
-      for (let i = 1; i <= 12; i++) h += '<span' + (t.slots[i] ? ' class="on"' : '') + '></span>';
+      h += '<button class="tcard' + (t.id === S.active ? ' cur' : '') + '" data-t="' + t.id + '"><h3>' + esc(t.name) + '</h3><small>' + filled(t) + '/' + NPOS + (filled(t) === NPOS ? ' · complet' : '') + '</small><div class="mini">';
+      POS.forEach(p => { h += '<span' + (t.slots[p] ? ' class="on"' : '') + '></span>'; });
       h += '</div></button>';
     });
     h += '</div>';
     h += '<div class="stats">Exerciții folosite: <b>' + used + '</b> din ' + EX.length + ' · Teste complete: <b>' + complete + '</b><br>';
-    const left = []; for (let i = 1; i <= 12; i++) left.push(i + ': ' + EX.filter(e => e.item === i && !u[e.id]).length);
+    const left = POS.map(p => posLabel(p) + ': ' + EX.filter(e => e.item === p && !u[e.id]).length);
     h += 'Rămase pe poziții — ' + left.join(' · ') + '</div>';
     h += '<div class="block"><h3>Printare</h3><div class="row"><button class="btn small" id="printAll"' + (complete ? '' : ' disabled') + '>Printează toate testele complete</button>' +
       '<label class="toggle" style="margin-left:0"><input type="checkbox" id="ansAll"' + (S.showAns ? ' checked' : '') + '> cu răspunsuri la final</label></div></div>';
@@ -356,16 +365,16 @@
     v.innerHTML = h;
     v.querySelector('#newT2').onclick = newTest;
     v.querySelectorAll('.tcard').forEach(b => (b.onclick = () => setActive(b.dataset.t, 'test')));
-    v.querySelector('#printAll').onclick = () => printTests(S.tests.filter(t => filled(t) === 12));
+    v.querySelector('#printAll').onclick = () => printTests(S.tests.filter(t => filled(t) === NPOS));
     v.querySelector('#ansAll').onchange = ev => { S.showAns = ev.target.checked; save(); };
     v.querySelector('#expBtn').onclick = exportBackup;
     v.querySelector('#impBtn').onclick = () => $('#importFile').click();
     v.querySelector('#resetBtn').onclick = () => sheet('Ștergi toate testele?', [{ label: 'Da, șterge tot', sub: 'Toate cele ' + S.tests.length + ' teste dispar, iar exercițiile redevin libere', run: () => {
-      const t = blankTest('Testul 1'); S.tests = [t]; S.active = t.id; S.item = 1; save(); renderAll(); toast('Totul a fost șters');
+      const t = blankTest('Testul 1'); S.tests = [t]; S.active = t.id; S.item = '1'; save(); renderAll(); toast('Totul a fost șters');
     } }]);
   }
   function exportBackup() {
-    const data = { app: 'academic-hub-test-builder', version: 1, date: new Date().toISOString(), tests: S.tests.map(t => ({ name: t.name, slots: t.slots })) };
+    const data = { app: 'academic-hub-test-builder', version: 2, date: new Date().toISOString(), tests: S.tests.map(t => ({ name: t.name, slots: t.slots })) };
     const blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -380,7 +389,7 @@
       try {
         const d = JSON.parse(r.result);
         if (!Array.isArray(d.tests) || !d.tests.length) throw new Error();
-        const s = clean({ tests: d.tests.map(t => ({ id: uid(), name: String(t.name || 'Test').slice(0, 60), slots: t.slots })), active: null, item: 1, hideUsed: S.hideUsed, level: S.level, tab: 'all', showAns: S.showAns });
+        const s = clean({ tests: d.tests.map(t => ({ id: uid(), name: String(t.name || 'Test').slice(0, 60), slots: t.slots })), active: null, item: '1', hideUsed: S.hideUsed, level: S.level, tab: 'all', showAns: S.showAns });
         sheet('Încarci ' + s.tests.length + ' teste din backup?', [{ label: 'Da, înlocuiește testele actuale', run: () => { S = s; save(); renderAll(); toast('Backup încărcat'); } }]);
       } catch (e) { toast('Fișierul nu este un backup valid'); }
       ev.target.value = '';
@@ -396,34 +405,32 @@
       h += '<div class="p-test"><div class="p-top"><h1>' + esc(t.name) + '</h1><div class="p-brand"><img src="logo.png" alt="">Academic Hub</div></div>';
       h += '<div class="p-info">Matematică · Bacalaureat, profil real</div>';
       SECTIONS.forEach(sec => {
-        let any = false;
-        for (let i = sec.from; i <= sec.to; i++) if (t.slots[i]) any = true;
-        if (!any) return;
+        if (!sec.pos.some(p => t.slots[p])) return;
         h += '<div class="p-sec">' + esc(sec.name.toUpperCase()) + '</div>';
-        for (let i = sec.from; i <= sec.to; i++) {
-          const id = t.slots[i]; if (!id) continue;
+        sec.pos.forEach(i => {
+          const id = t.slots[i]; if (!id) return;
           const e = byId[id];
-          h += '<div class="p-item"><div class="p-q"><b>' + i + '.</b><div>' + e.text + '</div></div>';
-          if (e.subs) e.subs.forEach((s, k) => { h += '<div class="p-sub"><b>' + 'abc'[k] + ')</b> ' + s + '</div><div class="p-space big"></div>'; });
-          else h += '<div class="p-space' + (i >= 3 && i !== 6 && i !== 9 ? ' big' : '') + '"></div>';
-          h += '</div>';
-        }
+          const num = i.startsWith('10') ? '10. ' + i[2] + ')' : i + '.';
+          h += '<div class="p-item"><div class="p-q"><b>' + num + '</b><div>' + e.text + '</div></div>';
+          if (e.fig) h += '<img class="p-fig" src="' + e.fig + '" alt="">';
+          h += '<div class="p-space' + (['1', '2', '6', '9'].includes(i) ? '' : ' big') + '"></div></div>';
+        });
       });
       h += '</div>';
       if (S.showAns) {
         h += '<div class="p-test p-ans"><h2>Răspunsuri — ' + esc(t.name) + '</h2><ol style="list-style:none;padding:0">';
-        for (let i = 1; i <= 12; i++) {
-          const id = t.slots[i]; if (!id) continue;
+        POS.forEach(i => {
+          const id = t.slots[i]; if (!id) return;
           const e = byId[id];
-          if (e.subs) e.ans.forEach((a, k) => { h += '<li><b>' + i + '. ' + 'abc'[k] + ')</b> ' + a + '</li>'; });
-          else h += '<li><b>' + i + '.</b> ' + e.ans + '</li>';
-        }
+          h += '<li><b>' + (i.startsWith('10') ? '10. ' + i[2] + ')' : i + '.') + '</b> ' + e.ans + '</li>';
+        });
         h += '</ol></div>';
       }
     });
     p.innerHTML = h;
     math(p);
-    setTimeout(() => window.print(), 300);
+    const imgs = [...p.querySelectorAll('img')];
+    Promise.all(imgs.map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; }))).then(() => setTimeout(() => window.print(), 200));
   }
 
   /* ---------- render ---------- */

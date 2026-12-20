@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219 230" width="219" height="230" font-family="Inter,Arial,sans-serif">
+<polygon points="26.0,182.4 160.8,182.4 160.8,47.6 26.0,47.6" fill="rgba(88,202,0,0.10)" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M26.0,182.4 A67.4,21.6 0 0 0 160.8,182.4" fill="none" stroke="#1b1f17" stroke-width="1.6"/>
+<path d="M26.0,182.4 A67.4,21.6 0 0 1 160.8,182.4" fill="none" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M26.0,47.6 A67.4,21.6 0 0 0 160.8,47.6" fill="none" stroke="#1b1f17" stroke-width="1.6"/>
+<path d="M26.0,47.6 A67.4,21.6 0 0 1 160.8,47.6" fill="none" stroke="#1b1f17" stroke-width="1.6"/>
+<line x1="26.0" y1="182.4" x2="26.0" y2="47.6" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="160.8" y1="182.4" x2="160.8" y2="47.6" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="93.4" y1="182.4" x2="93.4" y2="47.6" stroke="#3f8f00" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="26.0" y1="182.4" x2="160.8" y2="182.4" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="26.0" y1="47.6" x2="160.8" y2="47.6" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="93.4" cy="182.4" r="2.6" fill="#1b1f17"/>
+<circle cx="93.4" cy="47.6" r="2.6" fill="#1b1f17"/>
+<text x="171.8" y="119.0" font-size="12" fill="#3f8f00" text-anchor="start" font-weight="600">h = 2R</text>
+<text x="93.4" y="199.4" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">O</text>
+<text x="93.4" y="40.6" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">O₁</text>
+</svg>

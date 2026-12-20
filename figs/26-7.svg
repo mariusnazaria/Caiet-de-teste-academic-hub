@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 223" width="300" height="223" font-family="Inter,Arial,sans-serif">
+<line x1="26.0" y1="197.2" x2="274.0" y2="197.2" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="26.0" y1="48.4" x2="274.0" y2="48.4" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="26.0" y1="197.2" x2="26.0" y2="48.4" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="274.0" y1="197.2" x2="182.0" y2="174.8" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="274.0" y1="48.4" x2="182.0" y2="26.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="274.0" y1="197.2" x2="274.0" y2="48.4" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="182.0" y1="174.8" x2="26.0" y2="197.2" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="182.0" y1="26.0" x2="26.0" y2="48.4" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="182.0" y1="174.8" x2="182.0" y2="26.0" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="103.3" y1="181.1" x2="104.7" y2="191.0" stroke="#1b1f17" stroke-width="1.2"/>
+<line x1="226.8" y1="190.9" x2="229.2" y2="181.1" stroke="#1b1f17" stroke-width="1.2"/>
+<text x="26.0" y="214.2" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="15.3" y="48.1" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A₁</text>
+<text x="274.0" y="214.2" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+<text x="284.3" y="47.3" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B₁</text>
+<text x="186.0" y="191.1" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">C</text>
+<text x="184.8" y="19.3" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">C₁</text>
+</svg>

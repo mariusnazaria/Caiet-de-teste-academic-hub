@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 216" width="300" height="216" font-family="Inter,Arial,sans-serif">
+<polygon points="127.0,26.0 26.0,190.3 274.0,190.3" fill="none" stroke="#1b1f17" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="67.1" y="106.4" font-size="12" fill="#3f8f00" text-anchor="end" font-weight="600">7 cm</text>
+<text x="208.7" y="104.8" font-size="12" fill="#3f8f00" text-anchor="start" font-weight="600">8 cm</text>
+<text x="150.0" y="205.3" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">9 cm</text>
+<text x="127.0" y="19.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="15.1" y="200.4" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+<text x="285.1" y="199.9" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">C</text>
+</svg>

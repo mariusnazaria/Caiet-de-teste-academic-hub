@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 177" width="300" height="177" font-family="Inter,Arial,sans-serif">
+<polygon points="115.3,26.0 26.0,145.0 274.0,145.0" fill="none" stroke="#1b1f17" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="115.3" y1="26.0" x2="115.3" y2="145.0" stroke="#3f8f00" stroke-width="2" stroke-linecap="round"/>
+<polyline points="111.7,30.8 116.5,34.4 120.1,29.6" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<polyline points="115.3,140.0 120.3,140.0 120.3,145.0" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<text x="105.3" y="89.5" font-size="12" fill="#3f8f00" text-anchor="end" font-weight="600">12 cm</text>
+<text x="212.0" y="171.0" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">25 cm</text>
+<text x="115.3" y="19.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="14.8" y="154.3" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+<text x="285.6" y="153.2" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">C</text>
+<text x="115.3" y="162.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">H</text>
+</svg>

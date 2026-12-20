@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 186" width="300" height="186" font-family="Inter,Arial,sans-serif">
+<polygon points="103.5,26.0 26.0,160.2 274.0,160.2" fill="none" stroke="#1b1f17" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M33.0,148.1 A14.0,14.0 0 0 1 40.0,160.2" fill="none" stroke="#3f8f00" stroke-width="1.3"/>
+<text x="48.5" y="151.2" font-size="11.5" fill="#3f8f00" text-anchor="middle" font-weight="600">?</text>
+<text x="55.2" y="91.6" font-size="12" fill="#3f8f00" text-anchor="end" font-weight="600">5 cm</text>
+<text x="195.6" y="88.5" font-size="12" fill="#3f8f00" text-anchor="start" font-weight="600">7 cm</text>
+<text x="150.0" y="175.2" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">8 cm</text>
+<text x="103.5" y="19.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="14.9" y="169.8" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+<text x="285.4" y="168.9" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">C</text>
+</svg>

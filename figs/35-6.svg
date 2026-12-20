@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 230" width="230" height="230" font-family="Inter,Arial,sans-serif">
+<circle cx="115.0" cy="115.0" r="89.0" fill="none" stroke="#2f6fb0" stroke-width="1.6"/>
+<polygon points="90.1,29.6 26.0,115.0 204.0,115.0" fill="none" stroke="#1b1f17" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="86.5,34.4 91.3,38.0 94.9,33.2" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<circle cx="115.0" cy="115.0" r="2.6" fill="#1b1f17"/>
+<text x="49.2" y="69.7" font-size="12" fill="#3f8f00" text-anchor="end" font-weight="600">6 cm</text>
+<text x="153.6" y="67.5" font-size="12" fill="#3f8f00" text-anchor="start" font-weight="600">8 cm</text>
+<text x="86.7" y="23.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="14.2" y="122.4" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+<text x="215.8" y="122.1" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">C</text>
+<text x="115.0" y="132.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">O</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 232" width="230" height="232" font-family="Inter,Arial,sans-serif">
+<circle cx="115.0" cy="115.0" r="89.0" fill="none" stroke="#2f6fb0" stroke-width="1.6"/>
+<line x1="115.0" y1="115.0" x2="204.0" y2="115.0" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<circle cx="115.0" cy="115.0" r="2.6" fill="#1b1f17"/>
+<text x="159.5" y="111.0" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">r</text>
+<text x="115.0" y="225.8" font-size="12.5" fill="#3f8f00" text-anchor="middle">L = 24π cm</text>
+<text x="115.0" y="132.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">O</text>
+</svg>

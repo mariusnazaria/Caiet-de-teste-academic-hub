@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 195" width="300" height="195" font-family="Inter,Arial,sans-serif">
+<line x1="26.0" y1="169.3" x2="274.0" y2="169.3" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="274.0" y1="169.3" x2="95.1" y2="120.9" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="26.0" y1="169.3" x2="26.0" y2="26.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="26.0" y1="26.0" x2="274.0" y2="169.3" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="26.0" y1="26.0" x2="95.1" y2="120.9" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="26.0" y1="169.3" x2="95.1" y2="120.9" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="26.0" y1="169.3" x2="160.1" y2="138.5" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="26.0" y1="26.0" x2="160.1" y2="138.5" stroke="#3f8f00" stroke-width="2" stroke-linecap="round"/>
+<polyline points="26.0,163.3 32.0,163.3 32.0,169.3" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<polyline points="155.5,134.6 161.3,136.2 165.9,140.1" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<text x="14.0" y="174.3" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="286.0" y="174.3" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+<text x="95.1" y="113.9" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">C</text>
+<text x="26.0" y="19.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">P</text>
+<text x="172.1" y="143.5" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">D</text>
+</svg>

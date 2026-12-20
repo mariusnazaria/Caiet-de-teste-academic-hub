@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 154" width="300" height="154" font-family="Inter,Arial,sans-serif">
+<line x1="26.0" y1="127.7" x2="207.2" y2="127.7" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="119.0" y1="37.7" x2="164.3" y2="37.7" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="26.0" y1="127.7" x2="119.0" y2="37.7" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="207.2" y1="127.7" x2="274.0" y2="80.9" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="164.3" y1="37.7" x2="181.0" y2="26.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="207.2" y1="127.7" x2="164.3" y2="37.7" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="274.0" y1="80.9" x2="92.8" y2="80.9" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="181.0" y1="26.0" x2="135.7" y2="26.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="274.0" y1="80.9" x2="181.0" y2="26.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="92.8" y1="80.9" x2="26.0" y2="127.7" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="135.7" y1="26.0" x2="119.0" y2="37.7" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="92.8" y1="80.9" x2="135.7" y2="26.0" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="116.6" y1="127.7" x2="141.7" y2="37.7" stroke="#3f8f00" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="150.0" y1="104.3" x2="150.0" y2="31.8" stroke="#3f8f00" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="116.6" y="142.7" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">8 cm</text>
+<text x="26.0" y="144.7" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="110.7" y="34.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A₁</text>
+<text x="207.2" y="144.7" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+<text x="169.6" y="31.9" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B₁</text>
+<text x="285.9" y="87.1" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">C</text>
+<text x="188.2" y="21.4" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">C₁</text>
+<text x="81.1" y="88.5" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">D</text>
+<text x="132.2" y="19.5" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">D₁</text>
+</svg>

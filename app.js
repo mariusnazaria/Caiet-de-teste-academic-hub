@@ -310,7 +310,7 @@
   function renderTest() {
     const v = $('#view-test'), t = active(), n = filled(t);
     let h = '<div class="testhead"><div><h2>' + esc(t.name) + '</h2><div class="hint">' + n + ' din ' + NPOS + ' exerciții alese</div></div>' +
-      '<div class="row"><button class="btn accent small" id="printBtn"' + (n ? '' : ' disabled') + '>Printează / PDF</button></div></div>';
+      '<div class="row"><button class="btn accent small" id="pdfBtn"' + (n ? '' : ' disabled') + '>Descarcă PDF</button><button class="btn small" id="printBtn"' + (n ? '' : ' disabled') + '>Printează</button></div></div>';
     h += '<div class="progress"><div style="width:' + (n / NPOS * 100) + '%"></div></div>';
     h += '<div class="row"><button class="btn small" id="fillBtn"' + (n === NPOS ? ' disabled' : '') + '>Completează aleator ce lipsește</button>' +
       '<button class="btn small" id="renBtn">Redenumește</button>' +
@@ -332,6 +332,7 @@
     });
     v.innerHTML = h;
     v.querySelector('#printBtn').onclick = () => printTests([t]);
+    v.querySelector('#pdfBtn').onclick = () => downloadPDF([t]);
     v.querySelector('#fillBtn').onclick = () => randomFill(t);
     v.querySelector('#renBtn').onclick = () => renameTest(t);
     v.querySelector('#delBtn').onclick = () => deleteTest(t);
@@ -358,14 +359,16 @@
     h += '<div class="stats">Exerciții folosite: <b>' + used + '</b> din ' + EX.length + ' · Teste complete: <b>' + complete + '</b><br>';
     const left = POS.map(p => posLabel(p) + ': ' + EX.filter(e => e.item === p && !u[e.id]).length);
     h += 'Rămase pe poziții — ' + left.join(' · ') + '</div>';
-    h += '<div class="block"><h3>Printare</h3><div class="row"><button class="btn small" id="printAll"' + (complete ? '' : ' disabled') + '>Printează toate testele complete</button>' +
-      '<label class="toggle" style="margin-left:0"><input type="checkbox" id="ansAll"' + (S.showAns ? ' checked' : '') + '> cu răspunsuri la final</label></div></div>';
+    h += '<div class="block"><h3>PDF și printare</h3><div class="row"><button class="btn accent small" id="pdfMany">Descarcă mai multe teste în PDF</button>' +
+      '<button class="btn small" id="printAll"' + (complete ? '' : ' disabled') + '>Printează testele complete</button></div>' +
+      '<label class="toggle" style="margin:8px 0 0"><input type="checkbox" id="ansAll"' + (S.showAns ? ' checked' : '') + '> cu pagina de răspunsuri după fiecare test</label></div>';
     h += '<div class="block"><h3>Copie de siguranță</h3><div class="row"><button class="btn small" id="expBtn">Descarcă backup</button><button class="btn small" id="impBtn">Încarcă backup</button><button class="btn small danger" id="resetBtn">Șterge tot</button></div>' +
       '<p class="hint">Testele se salvează automat în acest browser. Ca să le ai pe alt telefon sau calculator, descarcă backup-ul aici și încarcă-l acolo.</p></div>';
     v.innerHTML = h;
     v.querySelector('#newT2').onclick = newTest;
     v.querySelectorAll('.tcard').forEach(b => (b.onclick = () => setActive(b.dataset.t, 'test')));
     v.querySelector('#printAll').onclick = () => printTests(S.tests.filter(t => filled(t) === NPOS));
+    v.querySelector('#pdfMany').onclick = pickTestsSheet;
     v.querySelector('#ansAll').onchange = ev => { S.showAns = ev.target.checked; save(); };
     v.querySelector('#expBtn').onclick = exportBackup;
     v.querySelector('#impBtn').onclick = () => $('#importFile').click();
@@ -397,40 +400,172 @@
     r.readAsText(f);
   };
 
-  /* ---------- print ---------- */
-  function printTests(list) {
-    const p = $('#print');
-    let h = '';
-    list.forEach(t => {
-      h += '<div class="p-test"><div class="p-top"><h1>' + esc(t.name) + '</h1><div class="p-brand"><img src="logo.png" alt="">Academic Hub</div></div>';
-      h += '<div class="p-info">Matematică · Bacalaureat, profil real</div>';
-      SECTIONS.forEach(sec => {
-        if (!sec.pos.some(p => t.slots[p])) return;
-        h += '<div class="p-sec">' + esc(sec.name.toUpperCase()) + '</div>';
-        sec.pos.forEach(i => {
-          const id = t.slots[i]; if (!id) return;
-          const e = byId[id];
-          const num = i.startsWith('10') ? '10. ' + i[2] + ')' : i + '.';
-          h += '<div class="p-item"><div class="p-q"><b>' + num + '</b><div>' + e.text + '</div></div>';
-          if (e.fig) h += '<img class="p-fig" src="' + e.fig + '" alt="">';
-          h += '<div class="p-space' + (['1', '2', '6', '9'].includes(i) ? '' : ' big') + '"></div></div>';
-        });
+  /* ---------- pagini A4 (ca în carte) + PDF ---------- */
+  const PTS = { '1': 5, '2': 5, '6': 5, '9': 5 };
+  const pointsOf = p => PTS[p] || 8;
+  const PAGE_H = 842, TABLE_TOP = 66, TABLE_BOT = 786, HEAD_H = 30;
+
+  function scoreCol(n) {
+    let h = '<div>L</div>';
+    for (let i = 0; i <= n; i++) h += '<div>' + i + '</div>';
+    return h;
+  }
+  function buildRows(t) {
+    const rows = [];
+    let prevStem = null, tenNumShown = false;
+    SECTIONS.forEach(sec => {
+      const present = sec.pos.filter(p => t.slots[p]);
+      if (!present.length) return;
+      rows.push({ type: 'sec', html: esc(sec.name.toUpperCase()) });
+      present.forEach(p => {
+        const e = byId[t.slots[p]];
+        let num = p + '.', body = e.text;
+        if (p.startsWith('10')) {
+          num = tenNumShown ? '' : '10.'; tenNumShown = true;
+          const L = p[2] + ') ';
+          body = (e.stem === prevStem ? '' : e.stem + '<br>') + L + e.sub;
+          prevStem = e.stem;
+        }
+        let h = '<div class="q">' + body + '</div>';
+        if (e.fig) h += '<img class="qf" src="' + e.fig + '" alt="">';
+        h += '<div class="rz">Rezolvare:</div><div class="sp"></div>';
+        h += '<div class="rs"><i>Răspuns:</i> <span class="ln"></span>.</div>';
+        rows.push({ type: 'item', num, html: h, pts: pointsOf(p), min: pointsOf(p) === 5 ? 150 : 255 });
       });
-      h += '</div>';
-      if (S.showAns) {
-        h += '<div class="p-test p-ans"><h2>Răspunsuri — ' + esc(t.name) + '</h2><ol style="list-style:none;padding:0">';
-        POS.forEach(i => {
-          const id = t.slots[i]; if (!id) return;
-          const e = byId[id];
-          h += '<li><b>' + (i.startsWith('10') ? '10. ' + i[2] + ')' : i + '.') + '</b> ' + e.ans + '</li>';
-        });
-        h += '</ol></div>';
-      }
     });
-    p.innerHTML = h;
-    math(p);
-    const imgs = [...p.querySelectorAll('img')];
-    Promise.all(imgs.map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; }))).then(() => setTimeout(() => window.print(), 200));
+    return rows;
+  }
+  function rowHtml(r, h) {
+    const st = h ? ' style="height:' + h.toFixed(1) + 'pt"' : '';
+    if (r.type === 'sec') return '<div class="tr sec"' + st + '>' + r.html + '</div>';
+    return '<div class="tr"' + st + '><div class="c nr">' + r.num + '</div><div class="c it">' + r.html +
+      '</div><div class="c pt">' + scoreCol(r.pts) + '</div><div class="c pt">' + scoreCol(r.pts) + '</div></div>';
+  }
+  function titleHtml(t) {
+    const m = /^Testul\s+(\d+)$/.exec(t.name);
+    return '<div class="ttl"><span class="a">' + (m ? 'Testul' : esc(t.name)) + '</span>' + (m ? '<span class="b">' + m[1] + '</span>' : '') + '</div>';
+  }
+  const PT = 96 / 72; // px per pt
+  async function waitImgs(el) {
+    const imgs = [...el.querySelectorAll('img')];
+    await Promise.all(imgs.map(im => im.complete && im.naturalWidth ? 1 : new Promise(r => { im.onload = im.onerror = r; })));
+  }
+  // întoarce lista de elemente .pg (pagini A4) pentru testele date
+  async function buildPages(list, host) {
+    host.innerHTML = '';
+    let pageNo = 0;
+    const pages = [];
+    const newPage = () => { const pg = document.createElement('div'); pg.className = 'pg'; host.appendChild(pg); pages.push(pg); pageNo++; return pg; };
+    // container de măsurare
+    const meas = document.createElement('div'); meas.className = 'pg meas'; host.appendChild(meas);
+    for (const t of list) {
+      const rows = buildRows(t);
+      meas.innerHTML = '<div class="tb">' + rows.map(r => rowHtml(r)).join('') + '</div>';
+      math(meas); await waitImgs(meas);
+      const els = [...meas.querySelectorAll('.tr')];
+      rows.forEach((r, i) => { const nat = els[i].getBoundingClientRect().height / PT; r.h = r.type === 'sec' ? nat : Math.max(nat + 40, r.min); });
+      // împărțire pe pagini
+      const groups = []; let cur = [], avail = TABLE_BOT - TABLE_TOP - HEAD_H, used = 0;
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i];
+        let need = r.h;
+        if (r.type === 'sec' && rows[i + 1]) need += rows[i + 1].h; // titlul secțiunii rămâne cu primul item
+        if (cur.length && used + need > avail) { groups.push({ rows: cur, avail }); cur = []; used = 0; avail = TABLE_BOT - TABLE_TOP; }
+        cur.push(r); used += r.h;
+      }
+      if (cur.length) groups.push({ rows: cur, avail });
+      groups.forEach((g, gi) => {
+        const items = g.rows.filter(r => r.type === 'item');
+        const sum = g.rows.reduce((a, r) => a + r.h, 0);
+        const extra = Math.max(0, g.avail - sum);
+        const wsum = items.reduce((a, r) => a + r.h, 0) || 1;
+        const pg = newPage();
+        let h = gi === 0 ? titleHtml(t) : '';
+        h += '<div class="tb">';
+        if (gi === 0) h += '<div class="tr hd" style="height:' + HEAD_H + 'pt"><div class="c nr">Nr.</div><div class="c it">Item</div><div class="c pth">Punctaj</div></div>';
+        h += g.rows.map(r => rowHtml(r, r.type === 'item' ? r.h + extra * r.h / wsum : r.h)).join('');
+        h += '</div><div class="pn">' + pageNo + '</div>';
+        pg.innerHTML = h;
+      });
+      if (S.showAns) {
+        const pg = newPage();
+        let h = '<div class="ansp"><h2>Răspunsuri — ' + esc(t.name) + '</h2><ol>';
+        POS.forEach(p => { const id = t.slots[p]; if (id) h += '<li><b>' + (p.startsWith('10') ? '10. ' + p[2] + ')' : p + '.') + '</b> ' + byId[id].ans + '</li>'; });
+        h += '</ol></div><div class="pn">' + pageNo + '</div>';
+        pg.innerHTML = h;
+      }
+    }
+    meas.remove();
+    pages.forEach(pg => math(pg));
+    await waitImgs(host);
+    return pages;
+  }
+
+  function loadScript(src) {
+    return new Promise((res, rej) => {
+      if (document.querySelector('script[src="' + src + '"]')) return res();
+      const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error(src));
+      document.head.appendChild(s);
+    });
+  }
+  function busy(msg) {
+    let el = $('#busy');
+    if (!el) { el = document.createElement('div'); el.id = 'busy'; el.className = 'busy'; document.body.appendChild(el); }
+    if (msg === null) { el.remove(); return; }
+    el.innerHTML = '<div class="busybox"><div class="spin"></div><div>' + esc(msg) + '</div></div>';
+  }
+  async function downloadPDF(list) {
+    list = list.filter(t => filled(t) > 0);
+    if (!list.length) { toast('Testul nu are încă exerciții'); return; }
+    try {
+      busy('Se pregătește PDF-ul…');
+      await Promise.all([
+        loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'),
+        loadScript('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js')
+      ]);
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const host = $('#pdfwork');
+      const pages = await buildPages(list, host);
+      const pdf = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4', compress: true });
+      for (let i = 0; i < pages.length; i++) {
+        busy('Se generează pagina ' + (i + 1) + ' din ' + pages.length + '…');
+        const canvas = await window.html2canvas(pages[i], { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false });
+        if (i) pdf.addPage();
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 595.28, 841.89);
+      }
+      host.innerHTML = '';
+      const name = list.length === 1 ? list[0].name.replace(/[^\wăâîșțĂÂÎȘȚ -]+/g, '').trim().replace(/\s+/g, '-') : 'Teste-Academic-Hub';
+      pdf.save((name || 'Test') + '.pdf');
+      busy(null);
+      toast('PDF descărcat (' + pages.length + ' pagini)');
+    } catch (err) {
+      busy(null);
+      toast('Nu s-a putut genera PDF-ul. Verifică conexiunea și încearcă din nou.');
+      console.error(err);
+    }
+  }
+  async function printTests(list) {
+    list = list.filter(t => filled(t) > 0);
+    if (!list.length) return;
+    busy('Se pregătește printarea…');
+    await buildPages(list, $('#print'));
+    busy(null);
+    setTimeout(() => window.print(), 200);
+  }
+  function pickTestsSheet() {
+    const sel = new Set(S.tests.filter(t => filled(t) === NPOS).map(t => t.id));
+    const render = () => {
+      const opts = S.tests.map(t => ({
+        html: '<span class="chk">' + (sel.has(t.id) ? '☑' : '☐') + '</span> ' + esc(t.name) + '<small>' + filled(t) + '/' + NPOS + ' exerciții</small>',
+        keepOpen: true, disabled: !filled(t),
+        run: () => { sel.has(t.id) ? sel.delete(t.id) : sel.add(t.id); render(); }
+      }));
+      opts.push({ label: 'Descarcă PDF (' + sel.size + (sel.size === 1 ? ' test' : ' teste') + ')', accent: true, disabled: !sel.size, run: () => downloadPDF(S.tests.filter(t => sel.has(t.id))) });
+      opts.push({ label: 'Printează selecția', disabled: !sel.size, run: () => printTests(S.tests.filter(t => sel.has(t.id))) });
+      sheet('Alege testele pentru PDF', opts, '<label class="toggle" style="margin:0 0 10px"><input type="checkbox" id="ansPdf"' + (S.showAns ? ' checked' : '') + '> cu pagina de răspunsuri după fiecare test</label>');
+      const a = document.getElementById('ansPdf'); if (a) a.onchange = ev => { S.showAns = ev.target.checked; save(); };
+    };
+    render();
   }
 
   /* ---------- render ---------- */

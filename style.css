@@ -137,28 +137,49 @@ details.topic[open]>summary::before{content:"▾ "}
 .katex{font-size:1.05em}
 #print{display:none}
 
+/* pagini A4 — aranjare ca în carte */
+#pdfwork{position:fixed;left:-3000px;top:0;z-index:-1}
+.pg{width:595pt;height:842pt;position:relative;background:#fff;color:#000;font-family:'Liberation Serif','Times New Roman',Times,serif;font-size:12pt;line-height:1.28;overflow:hidden;box-sizing:border-box;text-align:left}
+.pg.meas{height:auto;overflow:visible}
+.pg .ttl{position:absolute;left:36pt;top:18pt;height:42pt;display:flex;font-family:'Liberation Sans',Arial,Helvetica,sans-serif;font-weight:700;font-size:28pt;color:#fff;line-height:1}
+.pg .ttl .a{background:#58CC01;padding:0 16pt;display:flex;align-items:center;justify-content:center;min-width:124pt;box-sizing:border-box}
+.pg .ttl .b{background:#6C9271;min-width:44pt;padding:0 6pt;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.pg .tb{position:absolute;left:37pt;top:66pt;width:522pt;border:.75pt solid #000;box-sizing:border-box}
+.pg.meas .tb{position:static}
+.pg .tr{display:flex;border-bottom:.75pt solid #000;box-sizing:border-box}
+.pg .tr:last-child{border-bottom:0}
+.pg .tr.hd{font-weight:700;font-size:14pt}
+.pg .tr.hd .c{display:flex;align-items:center;justify-content:center;padding:0}
+.pg .tr.sec{justify-content:center;align-items:center;font-weight:700;text-align:center;padding:2pt 24pt;line-height:1.2}
+.pg .c{box-sizing:border-box;border-right:.75pt solid #000}
+.pg .c:last-child{border-right:0}
+.pg .nr{width:34pt;flex:0 0 34pt;text-align:center;padding-top:5pt}
+.pg .it{flex:1;padding:5pt 6pt 6pt;display:flex;flex-direction:column;min-width:0}
+.pg .pt{width:29.25pt;flex:0 0 29.25pt;text-align:center;padding-top:5pt;line-height:16.5pt}
+.pg .pth{width:58.5pt;flex:0 0 58.5pt}
+.pg .qf{display:block;max-width:210pt;max-height:150pt;width:auto;height:auto;margin:6pt 0 2pt;align-self:flex-start}
+.pg .rz{font-style:italic;margin-top:3pt}
+.pg .sp{flex:1}
+.pg .rs{display:flex;align-items:flex-end;gap:3pt;white-space:nowrap}
+.pg .ln{flex:1;border-bottom:.75pt solid #000;height:1em;margin-bottom:3pt}
+.pg .pn{position:absolute;right:36pt;top:806pt;font-size:12pt}
+.pg .ansp{position:absolute;left:50pt;top:50pt;right:50pt}
+.pg .ansp h2{font-family:'Liberation Sans',Arial,sans-serif;font-size:18pt;margin:0 0 14pt}
+.pg .ansp ol{list-style:none;padding:0;margin:0}
+.pg .ansp li{margin:5pt 0}
+.pg .katex{font-size:1.08em}
+.busy{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
+.busybox{background:var(--card);border-radius:16px;padding:20px 24px;display:flex;gap:14px;align-items:center;font-weight:600;max-width:86vw}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.sheet-body .opt .chk{color:var(--accent);font-size:17px}
+
 /* print */
 @media print{
-  @page{size:A4;margin:16mm 15mm}
-  body{background:#fff;color:#000}
-  #app,#sheet,#toast{display:none!important}
-  #print{display:block;font-family:'Times New Roman',serif;font-size:12.5pt;color:#000}
-  .p-test{page-break-after:always}
-  .p-test:last-child{page-break-after:auto}
-  .p-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px}
-  .p-top h1{font-family:Arial,sans-serif;font-size:22pt;margin:0}
-  .p-top .p-brand{display:flex;align-items:center;gap:6px;font-family:Arial,sans-serif;font-weight:700;font-size:11pt}
-  .p-top img{width:18px}
-  .p-info{font-size:11pt;margin-bottom:6px}
-  .p-sec{font-family:Arial,sans-serif;font-weight:700;font-size:10.5pt;text-align:center;margin:12px 0 4px}
-  .p-item{break-inside:avoid;margin:6px 0 0}
-  .p-item .p-q{display:flex;gap:6px}
-  .p-item .p-q b{min-width:24px}
-  .p-space{height:30mm;border-bottom:1px dotted #999;margin-bottom:6px}
-  .p-space.big{height:45mm}
-  .p-sub{margin:4px 0 0 30px}
-  .p-fig{display:block;max-width:62mm;max-height:48mm;margin:4px 0 0 30px}
-  .p-ans h2{font-family:Arial,sans-serif;font-size:15pt;margin:0 0 8px}
-  .p-ans li{margin:3px 0}
-  .p-noans .p-space{display:block}
+  @page{size:A4;margin:0}
+  html,body{background:#fff}
+  #app,#sheet,#toast,#pdfwork,.busy{display:none!important}
+  #print{display:block}
+  #print .pg{page-break-after:always;break-after:page}
+  #print .pg:last-child{page-break-after:auto;break-after:auto}
 }

@@ -1,0 +1,438 @@
+/* Generator de teste BAC — Academic Hub */
+(function () {
+  'use strict';
+  const KEY = 'ahTestBuilder.v1';
+  const MAX_TESTS = 40;
+  const EX = EXERCISES;
+  const byId = {};
+  EX.forEach(e => (byId[e.id] = e));
+
+  const SECTIONS = [
+    { from: 1, to: 5, name: 'Algebră' },
+    { from: 6, to: 8, name: 'Geometrie' },
+    { from: 9, to: 10, name: 'Analiză matematică' },
+    { from: 11, to: 12, name: 'Elemente de combinatorică. Binomul lui Newton. Elemente de teoria probabilităților și statistică matematică' }
+  ];
+  const secOf = it => SECTIONS.find(s => it >= s.from && it <= s.to);
+  const TOPIC_ORDER = [
+    'Puteri și radicali', 'Numere complexe', 'Polinoame', 'Matrice și determinanți', 'Raționale', 'Iraționale',
+    'Exponențiale', 'Logaritmi', 'Trigonometrie',
+    'Triunghiuri', 'Patrulatere', 'Cerc', 'Poliedre', 'Corpuri de rotație',
+    'Șiruri', 'Progresii', 'Proprietățile funcțiilor',
+    'Funcții raționale', 'Funcții iraționale', 'Funcții exponențiale', 'Funcții logaritmice', 'Funcții trigonometrice',
+    'Numere și coduri', 'Litere și fișe', 'Zaruri și monede', 'Grupări și repartizări', 'Evenimente independente', 'Probabilitate geometrică',
+    'Sume de coeficienți', 'Raportul coeficienților', 'Termeni și coeficienți', 'Termeni raționali/iraționali'
+  ];
+  const LEVELS = { u: 'ușor', s: 'standard', a: 'avansat' };
+  const levelOf = src => (src <= 10 ? 'u' : src <= 30 ? 's' : 'a');
+
+  /* ---------- state ---------- */
+  function uid() { return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function blankTest(name) { return { id: uid(), name, slots: Array(13).fill(null) }; }
+  function load() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY));
+      if (s && Array.isArray(s.tests) && s.tests.length) return clean(s);
+    } catch (e) { /* ignore */ }
+    const t = blankTest('Testul 1');
+    return { tests: [t], active: t.id, item: 1, hideUsed: true, level: 'all', tab: 'col', showAns: false };
+  }
+  function clean(s) {
+    const seen = new Set();
+    s.tests.forEach(t => {
+      if (!Array.isArray(t.slots) || t.slots.length !== 13) t.slots = Array(13).fill(null);
+      for (let i = 1; i <= 12; i++) {
+        const x = t.slots[i];
+        if (!x || !byId[x] || byId[x].item !== i || seen.has(x)) t.slots[i] = null; else seen.add(x);
+      }
+    });
+    s.tests = s.tests.slice(0, MAX_TESTS);
+    if (!s.tests.find(t => t.id === s.active)) s.active = s.tests[0].id;
+    s.item = s.item >= 1 && s.item <= 12 ? s.item : 1;
+    s.level = s.level || 'all';
+    s.tab = s.tab || 'col';
+    return s;
+  }
+  let S = load();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+  const T = id => S.tests.find(t => t.id === id);
+  const active = () => T(S.active) || S.tests[0];
+  const filled = t => t.slots.filter(Boolean).length;
+  function usage() {
+    const u = {};
+    S.tests.forEach(t => t.slots.forEach(x => { if (x) u[x] = t.id; }));
+    return u;
+  }
+  function nextName() {
+    let n = 0;
+    S.tests.forEach(t => { const m = /^Testul (\d+)$/.exec(t.name); if (m) n = Math.max(n, +m[1]); });
+    return 'Testul ' + (n + 1);
+  }
+
+  /* ---------- helpers ---------- */
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function math(el) {
+    if (window.renderMathInElement) {
+      renderMathInElement(el, {
+        delimiters: [{ left: '\\(', right: '\\)', display: false }],
+        throwOnError: false
+      });
+    }
+  }
+  let toastTimer;
+  function toast(msg, actionLabel, action) {
+    const el = $('#toast');
+    el.innerHTML = '<span>' + esc(msg) + '</span>' + (actionLabel ? '<button>' + esc(actionLabel) + '</button>' : '');
+    el.classList.remove('hidden');
+    if (actionLabel) el.querySelector('button').onclick = () => { el.classList.add('hidden'); action(); };
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
+  }
+  function sheet(title, options, extraHtml) {
+    const sh = $('#sheet');
+    sh.querySelector('.sheet-title').textContent = title;
+    const body = sh.querySelector('.sheet-body');
+    body.innerHTML = extraHtml || '';
+    options.forEach(o => {
+      const b = document.createElement('button');
+      b.className = 'opt' + (o.accent ? ' acc' : '');
+      b.innerHTML = o.html || (esc(o.label) + (o.sub ? '<small>' + esc(o.sub) + '</small>' : ''));
+      if (o.disabled) b.disabled = true;
+      b.onclick = () => { if (!o.keepOpen) closeSheet(); o.run(); };
+      body.appendChild(b);
+    });
+    sh.classList.remove('hidden');
+    $('#toast').classList.add('hidden');
+    math(body);
+  }
+  function closeSheet() { $('#sheet').classList.add('hidden'); }
+  $('#sheet .sheet-back').onclick = closeSheet;
+  $('#sheet .sheet-cancel').onclick = closeSheet;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+  function exHtml(e, opts) {
+    opts = opts || {};
+    let h = '<div class="txt">' + e.text + '</div>';
+    if (e.subs) h += '<ol class="subs">' + e.subs.map((s, i) => '<li><b>' + 'abc'[i] + ')</b>' + s + '</li>').join('') + '</ol>';
+    if (opts.ans) h += ansHtml(e);
+    return h;
+  }
+  function ansHtml(e) {
+    if (e.subs) return '<div class="ans"><b>Răspuns:</b> ' + e.ans.map((a, i) => '<div>' + 'abc'[i] + ') ' + a + '</div>').join('') + '</div>';
+    return '<div class="ans"><b>Răspuns:</b> ' + e.ans + '</div>';
+  }
+  const shortSrc = e => 'sursa: Testul ' + e.src;
+
+  /* ---------- actions ---------- */
+  function addToActive(id) {
+    const t = active(), e = byId[id], it = e.item;
+    const prev = t.slots[it];
+    t.slots[it] = id;
+    save(); renderAll();
+    const next = firstEmpty(t, it);
+    const msg = prev ? 'Ex. ' + it + ' înlocuit în ' + t.name : 'Ex. ' + it + ' adăugat în ' + t.name;
+    if (next) toast(msg, 'Ex. ' + next + ' →', () => goItem(next));
+    else if (filled(t) === 12) toast(t.name + ' este complet (12/12)', 'Vezi testul', () => setTab('test'));
+    else toast(msg);
+  }
+  function firstEmpty(t, after) {
+    for (let k = 1; k <= 12; k++) { const i = ((after - 1 + k) % 12) + 1; if (!t.slots[i]) return i; }
+    return null;
+  }
+  function removeFromTest(t, it) {
+    const id = t.slots[it];
+    t.slots[it] = null; save(); renderAll();
+    toast('Ex. ' + it + ' scos din ' + t.name, 'Anulează', () => { if (!usage()[id]) { t.slots[it] = id; save(); renderAll(); } });
+  }
+  // mută exercițiul `id` în testul `targetId`; dacă acolo e deja un exercițiu pe aceeași poziție, le schimbă între ele
+  function moveTo(id, targetId) {
+    const from = T(usage()[id]), to = T(targetId), it = byId[id].item;
+    if (!from || !to || from === to) return;
+    const other = to.slots[it];
+    to.slots[it] = id;
+    from.slots[it] = other || null;
+    save(); renderAll();
+    toast(other ? 'Schimbat: ex. ' + it + ' între ' + from.name + ' și ' + to.name : 'Ex. ' + it + ' mutat în ' + to.name);
+  }
+  function newTest() {
+    if (S.tests.length >= MAX_TESTS) { toast('Ai atins limita de ' + MAX_TESTS + ' de teste'); return; }
+    const t = blankTest(nextName());
+    S.tests.push(t); S.active = t.id; S.item = 1; S.tab = 'col';
+    save(); renderAll();
+    toast(t.name + ' creat — alege exercițiile din cele rămase');
+  }
+  function setActive(id, tab) { S.active = id; if (tab) S.tab = tab; save(); renderAll(); window.scrollTo(0, 0); }
+  function setTab(tab) { S.tab = tab; save(); renderAll(); window.scrollTo(0, 0); }
+  function goItem(it) { S.item = it; S.tab = 'col'; save(); renderAll(); window.scrollTo(0, 0); }
+
+  function randomFill(t) {
+    const u = usage(); let n = 0;
+    for (let i = 1; i <= 12; i++) {
+      if (t.slots[i]) continue;
+      const free = EX.filter(e => e.item === i && !u[e.id] && (S.level === 'all' || levelOf(e.src) === S.level));
+      if (!free.length) continue;
+      const pick = free[Math.floor(Math.random() * free.length)];
+      t.slots[i] = pick.id; u[pick.id] = t.id; n++;
+    }
+    save(); renderAll();
+    toast(n ? 'Am completat ' + n + ' poziții libere' : 'Nu mai sunt exerciții libere pentru pozițiile goale');
+  }
+  function renameTest(t) {
+    sheet('Redenumește testul', [{ label: 'Salvează', accent: true, run: () => {
+      const v = document.getElementById('renameInput').value.trim();
+      if (v) { t.name = v.slice(0, 60); save(); renderAll(); }
+    } }], '<input type="text" id="renameInput" value="' + esc(t.name) + '" maxlength="60">');
+    setTimeout(() => { const i = document.getElementById('renameInput'); if (i) { i.focus(); i.select(); } }, 50);
+  }
+  function deleteTest(t) {
+    sheet('Ștergi „' + t.name + '”?', [{ label: 'Da, șterge testul', sub: filled(t) + ' exerciții vor deveni din nou libere în colecție', run: () => {
+      S.tests = S.tests.filter(x => x !== t);
+      if (!S.tests.length) S.tests.push(blankTest('Testul 1'));
+      if (S.active === t.id) S.active = S.tests[0].id;
+      save(); renderAll(); toast('Test șters');
+    } }]);
+  }
+
+  /* ---------- header ---------- */
+  function renderHeader() {
+    const t = active();
+    $('#testPicker').innerHTML = '<span>' + esc(t.name) + '</span><small>' + filled(t) + '/12</small>';
+    $('#newTestBtn').disabled = S.tests.length >= MAX_TESTS;
+    const pills = $('#pills'); pills.innerHTML = '';
+    for (let i = 1; i <= 12; i++) {
+      const b = document.createElement('button');
+      b.className = 'pill' + (t.slots[i] ? ' on' : '') + (S.tab === 'col' && S.item === i ? ' cur' : '');
+      b.textContent = i;
+      b.title = t.slots[i] ? 'Ex. ' + i + ' ales' : 'Ex. ' + i + ' liber';
+      b.onclick = () => goItem(i);
+      pills.appendChild(b);
+    }
+    document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab));
+    ['col', 'test', 'all'].forEach(v => $('#view-' + v).classList.toggle('on', v === S.tab));
+  }
+  $('#testPicker').onclick = () => {
+    sheet('Alege testul', S.tests.map(t => ({
+      label: t.name + (t.id === S.active ? '  ✓' : ''), sub: filled(t) + '/12 exerciții', accent: t.id === S.active,
+      run: () => setActive(t.id)
+    })).concat(S.tests.length < MAX_TESTS ? [{ label: '+ Creează un test nou', run: newTest }] : []));
+  };
+  $('#newTestBtn').onclick = newTest;
+  document.querySelectorAll('.tabs button').forEach(b => (b.onclick = () => setTab(b.dataset.tab)));
+
+  /* ---------- collection ---------- */
+  const openAns = new Set();
+  function renderCollection() {
+    const v = $('#view-col'), t = active(), u = usage(), it = S.item;
+    let h = '<div class="itemchips">';
+    for (let i = 1; i <= 12; i++) h += '<button class="chip' + (i === it ? ' on' : '') + '" data-item="' + i + '">Ex. ' + i + (t.slots[i] ? '<span class="ok">✓</span>' : '') + '</button>';
+    h += '</div>';
+    const all = EX.filter(e => e.item === it);
+    const freeCount = all.filter(e => !u[e.id]).length;
+    h += '<div class="colhead"><div class="sec">' + esc(secOf(it).name.split('.')[0]) + '</div><h2>Exercițiul ' + it + (it === 10 ? ' (a, b, c)' : '') + '</h2></div>';
+    h += '<div class="filters">';
+    [['all', 'Toate'], ['u', 'Ușor'], ['s', 'Standard'], ['a', 'Avansat']].forEach(([k, l]) => {
+      h += '<button class="fchip' + (S.level === k ? ' on' : '') + '" data-level="' + k + '">' + l + '</button>';
+    });
+    h += '<label class="toggle"><input type="checkbox" id="hideUsed"' + (S.hideUsed ? ' checked' : '') + '> Doar cele rămase</label></div>';
+    h += '<div class="hint">Libere: ' + freeCount + ' din ' + all.length + ' · Atinge un exercițiu ca să-l pui în <b>' + esc(t.name) + '</b>.</div>';
+
+    const cur = t.slots[it];
+    if (cur) h += '<div class="chosen">În ' + esc(t.name) + ' ai ales: <b>' + esc(byId[cur].topic) + '</b> · ' + shortSrc(byId[cur]) + '. Atinge alt exercițiu ca să-l înlocuiești.</div>';
+
+    const shown = all.filter(e => (S.level === 'all' || levelOf(e.src) === S.level) && (!S.hideUsed || !u[e.id] || u[e.id] === t.id));
+    if (!shown.length) h += '<div class="empty">Nu a mai rămas niciun exercițiu cu filtrul ales.<br>Debifează „Doar cele rămase” ca să vezi și exercițiile folosite în alte teste.</div>';
+    const groups = {};
+    shown.forEach(e => (groups[e.topic] = groups[e.topic] || []).push(e));
+    Object.keys(groups).sort((a, b) => TOPIC_ORDER.indexOf(a) - TOPIC_ORDER.indexOf(b)).forEach(tp => {
+      h += '<details class="topic" open><summary><span>' + esc(tp) + '</span><span class="cnt">' + groups[tp].length + '</span></summary>';
+      groups[tp].sort((a, b) => a.src - b.src).forEach(e => {
+        const where = u[e.id];
+        const cls = where === t.id ? ' inactive' : where ? ' other' : '';
+        const lv = levelOf(e.src);
+        let status = '';
+        if (where === t.id) status = '<span class="status in">✓ În testul curent</span>';
+        else if (where) status = '<span class="status oth">În ' + esc(T(where).name) + '</span>';
+        h += '<div class="card' + cls + '" data-id="' + e.id + '">' + exHtml(e, { ans: openAns.has(e.id) }) +
+          '<div class="meta"><span class="lvl ' + lv + '"><i></i>' + LEVELS[lv] + '</span><span>' + shortSrc(e) + '</span>' +
+          '<button class="ansbtn" data-ans="' + e.id + '">' + (openAns.has(e.id) ? 'Ascunde răspunsul' : 'Răspuns') + '</button>' + status + '</div></div>';
+      });
+      h += '</details>';
+    });
+    v.innerHTML = h;
+    v.querySelectorAll('.chip').forEach(b => (b.onclick = () => goItem(+b.dataset.item)));
+    v.querySelectorAll('.fchip').forEach(b => (b.onclick = () => { S.level = b.dataset.level; save(); renderCollection(); }));
+    v.querySelector('#hideUsed').onchange = ev => { S.hideUsed = ev.target.checked; save(); renderCollection(); };
+    v.querySelectorAll('.ansbtn').forEach(b => (b.onclick = ev => {
+      ev.stopPropagation(); const id = b.dataset.ans;
+      openAns.has(id) ? openAns.delete(id) : openAns.add(id); renderCollection();
+    }));
+    v.querySelectorAll('.card').forEach(c => (c.onclick = () => cardClick(c.dataset.id)));
+    math(v);
+  }
+  function cardClick(id) {
+    const t = active(), u = usage(), where = u[id], it = byId[id].item;
+    if (!where) return addToActive(id);
+    if (where === t.id) {
+      return sheet('Ex. ' + it + ' din ' + t.name, [
+        { label: 'Scoate-l din test', sub: 'Poziția ' + it + ' rămâne liberă', run: () => removeFromTest(t, it) },
+        { label: 'Mută-l / schimbă-l cu alt test', run: () => moveSheet(id) }
+      ]);
+    }
+    const other = T(where);
+    sheet('Exercițiul e deja în ' + other.name, [
+      { label: t.slots[it] ? 'Schimbă-l cu exercițiul ' + it + ' din ' + t.name : 'Mută-l în ' + t.name, accent: true,
+        sub: t.slots[it] ? 'Exercițiul tău actual de pe poziția ' + it + ' trece în ' + other.name : other.name + ' rămâne cu poziția ' + it + ' liberă',
+        run: () => moveTo(id, t.id) },
+      { label: 'Deschide ' + other.name, run: () => setActive(other.id, 'test') }
+    ]);
+  }
+  function moveSheet(id) {
+    const from = T(usage()[id]), it = byId[id].item;
+    const opts = S.tests.filter(x => x !== from).map(x => {
+      const o = x.slots[it];
+      return { label: x.name, sub: o ? 'Schimbă cu ex. ' + it + ' de acolo (' + byId[o].topic + ', ' + shortSrc(byId[o]) + ')' : 'Poziția ' + it + ' e liberă — se mută', run: () => moveTo(id, x.id) };
+    });
+    if (!opts.length) opts.push({ label: 'Creează întâi un alt test', disabled: true, run: () => {} });
+    sheet('Mută ex. ' + it + ' din ' + from.name + ' în…', opts);
+  }
+
+  /* ---------- current test ---------- */
+  function renderTest() {
+    const v = $('#view-test'), t = active(), n = filled(t);
+    let h = '<div class="testhead"><div><h2>' + esc(t.name) + '</h2><div class="hint">' + n + ' din 12 exerciții alese</div></div>' +
+      '<div class="row"><button class="btn accent small" id="printBtn"' + (n ? '' : ' disabled') + '>Printează / PDF</button></div></div>';
+    h += '<div class="progress"><div style="width:' + (n / 12 * 100) + '%"></div></div>';
+    h += '<div class="row"><button class="btn small" id="fillBtn"' + (n === 12 ? ' disabled' : '') + '>Completează aleator ce lipsește</button>' +
+      '<button class="btn small" id="renBtn">Redenumește</button>' +
+      '<label class="toggle" style="margin-left:0"><input type="checkbox" id="ansT"' + (S.showAns ? ' checked' : '') + '> Arată răspunsurile</label>' +
+      '<button class="btn small danger" id="delBtn" style="margin-left:auto">Șterge testul</button></div>';
+    SECTIONS.forEach(sec => {
+      h += '<div class="sechead">' + esc(sec.name) + '</div>';
+      for (let i = sec.from; i <= sec.to; i++) {
+        const id = t.slots[i];
+        if (!id) {
+          h += '<div class="slot emptyslot"><div class="num">' + i + '</div><div class="body"><span>Niciun exercițiu ales</span><button class="btn small accent" data-pick="' + i + '">Alege ex. ' + i + '</button></div></div>';
+        } else {
+          const e = byId[id];
+          h += '<div class="slot"><div class="num">' + i + '</div><div class="body">' + exHtml(e, { ans: S.showAns }) +
+            '<div class="meta"><span>' + esc(e.topic) + '</span><span>' + shortSrc(e) + '</span></div>' +
+            '<div class="acts"><button class="btn" data-pick="' + i + '">Alege altul</button><button class="btn" data-move="' + id + '">⇄ Alt test</button><button class="btn danger" data-rm="' + i + '">Scoate</button></div></div></div>';
+        }
+      }
+    });
+    v.innerHTML = h;
+    v.querySelector('#printBtn').onclick = () => printTests([t]);
+    v.querySelector('#fillBtn').onclick = () => randomFill(t);
+    v.querySelector('#renBtn').onclick = () => renameTest(t);
+    v.querySelector('#delBtn').onclick = () => deleteTest(t);
+    v.querySelector('#ansT').onchange = ev => { S.showAns = ev.target.checked; save(); renderTest(); };
+    v.querySelectorAll('[data-pick]').forEach(b => (b.onclick = () => goItem(+b.dataset.pick)));
+    v.querySelectorAll('[data-move]').forEach(b => (b.onclick = () => moveSheet(b.dataset.move)));
+    v.querySelectorAll('[data-rm]').forEach(b => (b.onclick = () => removeFromTest(t, +b.dataset.rm)));
+    math(v);
+  }
+
+  /* ---------- all tests ---------- */
+  function renderAllTests() {
+    const v = $('#view-all'), u = usage();
+    const used = Object.keys(u).length, complete = S.tests.filter(t => filled(t) === 12).length;
+    let h = '<div class="testhead"><div><h2>Toate testele</h2><div class="hint">' + S.tests.length + ' din ' + MAX_TESTS + ' teste</div></div>' +
+      '<button class="btn accent small" id="newT2"' + (S.tests.length >= MAX_TESTS ? ' disabled' : '') + '>+ Test nou</button></div>';
+    h += '<div class="grid">';
+    S.tests.forEach(t => {
+      h += '<button class="tcard' + (t.id === S.active ? ' cur' : '') + '" data-t="' + t.id + '"><h3>' + esc(t.name) + '</h3><small>' + filled(t) + '/12' + (filled(t) === 12 ? ' · complet' : '') + '</small><div class="mini">';
+      for (let i = 1; i <= 12; i++) h += '<span' + (t.slots[i] ? ' class="on"' : '') + '></span>';
+      h += '</div></button>';
+    });
+    h += '</div>';
+    h += '<div class="stats">Exerciții folosite: <b>' + used + '</b> din ' + EX.length + ' · Teste complete: <b>' + complete + '</b><br>';
+    const left = []; for (let i = 1; i <= 12; i++) left.push(i + ': ' + EX.filter(e => e.item === i && !u[e.id]).length);
+    h += 'Rămase pe poziții — ' + left.join(' · ') + '</div>';
+    h += '<div class="block"><h3>Printare</h3><div class="row"><button class="btn small" id="printAll"' + (complete ? '' : ' disabled') + '>Printează toate testele complete</button>' +
+      '<label class="toggle" style="margin-left:0"><input type="checkbox" id="ansAll"' + (S.showAns ? ' checked' : '') + '> cu răspunsuri la final</label></div></div>';
+    h += '<div class="block"><h3>Copie de siguranță</h3><div class="row"><button class="btn small" id="expBtn">Descarcă backup</button><button class="btn small" id="impBtn">Încarcă backup</button><button class="btn small danger" id="resetBtn">Șterge tot</button></div>' +
+      '<p class="hint">Testele se salvează automat în acest browser. Ca să le ai pe alt telefon sau calculator, descarcă backup-ul aici și încarcă-l acolo.</p></div>';
+    v.innerHTML = h;
+    v.querySelector('#newT2').onclick = newTest;
+    v.querySelectorAll('.tcard').forEach(b => (b.onclick = () => setActive(b.dataset.t, 'test')));
+    v.querySelector('#printAll').onclick = () => printTests(S.tests.filter(t => filled(t) === 12));
+    v.querySelector('#ansAll').onchange = ev => { S.showAns = ev.target.checked; save(); };
+    v.querySelector('#expBtn').onclick = exportBackup;
+    v.querySelector('#impBtn').onclick = () => $('#importFile').click();
+    v.querySelector('#resetBtn').onclick = () => sheet('Ștergi toate testele?', [{ label: 'Da, șterge tot', sub: 'Toate cele ' + S.tests.length + ' teste dispar, iar exercițiile redevin libere', run: () => {
+      const t = blankTest('Testul 1'); S.tests = [t]; S.active = t.id; S.item = 1; save(); renderAll(); toast('Totul a fost șters');
+    } }]);
+  }
+  function exportBackup() {
+    const data = { app: 'academic-hub-test-builder', version: 1, date: new Date().toISOString(), tests: S.tests.map(t => ({ name: t.name, slots: t.slots })) };
+    const blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'teste-academic-hub-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  $('#importFile').onchange = ev => {
+    const f = ev.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const d = JSON.parse(r.result);
+        if (!Array.isArray(d.tests) || !d.tests.length) throw new Error();
+        const s = clean({ tests: d.tests.map(t => ({ id: uid(), name: String(t.name || 'Test').slice(0, 60), slots: t.slots })), active: null, item: 1, hideUsed: S.hideUsed, level: S.level, tab: 'all', showAns: S.showAns });
+        sheet('Încarci ' + s.tests.length + ' teste din backup?', [{ label: 'Da, înlocuiește testele actuale', run: () => { S = s; save(); renderAll(); toast('Backup încărcat'); } }]);
+      } catch (e) { toast('Fișierul nu este un backup valid'); }
+      ev.target.value = '';
+    };
+    r.readAsText(f);
+  };
+
+  /* ---------- print ---------- */
+  function printTests(list) {
+    const p = $('#print');
+    let h = '';
+    list.forEach(t => {
+      h += '<div class="p-test"><div class="p-top"><h1>' + esc(t.name) + '</h1><div class="p-brand"><img src="logo.png" alt="">Academic Hub</div></div>';
+      h += '<div class="p-info">Matematică · Bacalaureat, profil real</div>';
+      SECTIONS.forEach(sec => {
+        let any = false;
+        for (let i = sec.from; i <= sec.to; i++) if (t.slots[i]) any = true;
+        if (!any) return;
+        h += '<div class="p-sec">' + esc(sec.name.toUpperCase()) + '</div>';
+        for (let i = sec.from; i <= sec.to; i++) {
+          const id = t.slots[i]; if (!id) continue;
+          const e = byId[id];
+          h += '<div class="p-item"><div class="p-q"><b>' + i + '.</b><div>' + e.text + '</div></div>';
+          if (e.subs) e.subs.forEach((s, k) => { h += '<div class="p-sub"><b>' + 'abc'[k] + ')</b> ' + s + '</div><div class="p-space big"></div>'; });
+          else h += '<div class="p-space' + (i >= 3 && i !== 6 && i !== 9 ? ' big' : '') + '"></div>';
+          h += '</div>';
+        }
+      });
+      h += '</div>';
+      if (S.showAns) {
+        h += '<div class="p-test p-ans"><h2>Răspunsuri — ' + esc(t.name) + '</h2><ol style="list-style:none;padding:0">';
+        for (let i = 1; i <= 12; i++) {
+          const id = t.slots[i]; if (!id) continue;
+          const e = byId[id];
+          if (e.subs) e.ans.forEach((a, k) => { h += '<li><b>' + i + '. ' + 'abc'[k] + ')</b> ' + a + '</li>'; });
+          else h += '<li><b>' + i + '.</b> ' + e.ans + '</li>';
+        }
+        h += '</ol></div>';
+      }
+    });
+    p.innerHTML = h;
+    math(p);
+    setTimeout(() => window.print(), 300);
+  }
+
+  /* ---------- render ---------- */
+  function renderAll() {
+    renderHeader();
+    if (S.tab === 'col') renderCollection();
+    else if (S.tab === 'test') renderTest();
+    else renderAllTests();
+  }
+  if (document.readyState === 'complete') renderAll();
+  else window.addEventListener('load', renderAll);
+})();

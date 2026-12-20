@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Generator de teste BAC — Academic Hub</title>
+<meta name="theme-color" content="#202023">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <img src="logo.png" alt="Academic Hub" class="logo">
+      <div>
+        <div class="brand-name">Academic Hub</div>
+        <div class="brand-sub">Generator de teste · Bacalaureat, profil real</div>
+      </div>
+    </div>
+    <div class="testbar">
+      <button id="testPicker" class="picker" aria-label="Alege testul"></button>
+      <button id="newTestBtn" class="btn accent small">+ Test nou</button>
+    </div>
+    <div id="pills" class="pills" aria-label="Pozițiile testului"></div>
+    <nav class="tabs">
+      <button data-tab="col">Colecție</button>
+      <button data-tab="test">Testul curent</button>
+      <button data-tab="all">Toate testele</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-col" class="view"></section>
+    <section id="view-test" class="view"></section>
+    <section id="view-all" class="view"></section>
+  </main>
+</div>
+
+<div id="sheet" class="sheet hidden" role="dialog" aria-modal="true">
+  <div class="sheet-back"></div>
+  <div class="sheet-box">
+    <div class="sheet-title"></div>
+    <div class="sheet-body"></div>
+    <button class="btn ghost sheet-cancel">Anulează</button>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<div id="print"></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

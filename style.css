@@ -78,7 +78,7 @@ details.topic[open]>summary::before{content:"▾ "}
 .meta{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
 .lvl{display:inline-flex;align-items:center;gap:5px}
 .lvl i{width:8px;height:8px;border-radius:50%;display:inline-block}
-.lvl.b11 i{background:#60a5fa}.lvl.c11 i{background:#c084fc}.lvl.B i{background:#58CA00}.lvl.u i{background:#4ade80}.lvl.s i{background:#fbbf24}.lvl.a i{background:#E06B62}
+.lvl.pa i{background:#4ade80}.lvl.pb i{background:#fbbf24}.lvl.pc i{background:#E06B62}.lvl.b11 i{background:#60a5fa}.lvl.c11 i{background:#c084fc}.lvl.B i{background:#58CA00}.lvl.u i{background:#4ade80}.lvl.s i{background:#fbbf24}.lvl.a i{background:#E06B62}
 .status{margin-left:auto;font-weight:600}
 .status.in{color:var(--accent)}
 .status.oth{color:var(--warn)}

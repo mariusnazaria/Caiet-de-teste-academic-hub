@@ -27,7 +27,7 @@
     'Numere și coduri', 'Litere și fișe', 'Zaruri și monede', 'Grupări și repartizări', 'Evenimente independente', 'Probabilitate geometrică',
     'Sume de coeficienți', 'Raportul coeficienților', 'Termeni și coeficienți', 'Termeni raționali/iraționali'
   ];
-  const LEVELS = { u: 'ușor', s: 'standard', a: 'avansat', B: 'caiet cl. 12, nivel B', b11: 'caiet cl. 11, nivel B', c11: 'caiet cl. 11, nivel C' };
+  const LEVELS = { u: 'ușor', s: 'standard', a: 'avansat', B: 'caiet cl. 12, nivel B', b11: 'caiet cl. 11, nivel B', c11: 'caiet cl. 11, nivel C', pa: 'caiet BAC cl. 12, nivel A', pb: 'caiet BAC cl. 12, nivel B', pc: 'caiet BAC cl. 12, nivel C' };
 
   // exercițiile de la poziția 7 (geometrie în spațiu) pot fi puse și la poziția 8
   const fits = (e, p) => e.item === p || (e.item === '7' && p === '8');
@@ -254,6 +254,7 @@
     if (all.some(e => e.lvl === 'B')) lv.push(['B', 'Caiet cl. 12 (B)']);
     if (all.some(e => e.lvl === 'b11')) lv.push(['b11', 'Caiet cl. 11 (B)']);
     if (all.some(e => e.lvl === 'c11')) lv.push(['c11', 'Caiet cl. 11 (C)']);
+    ['a', 'b', 'c'].forEach(x => { if (all.some(e => e.lvl === 'p' + x)) lv.push(['p' + x, 'Caiet BAC (' + x.toUpperCase() + ')']); });
     if (S.level !== 'all' && !all.some(e => e.lvl === S.level)) S.level = 'all';
     lv.forEach(([k, l]) => {
       h += '<button class="fchip' + (S.level === k ? ' on' : '') + '" data-level="' + k + '">' + l + '</button>';

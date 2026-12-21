@@ -29,6 +29,9 @@
   ];
   const LEVELS = { u: 'ușor', s: 'standard', a: 'avansat', B: 'caiet cl. 12, nivel B', b11: 'caiet cl. 11, nivel B', c11: 'caiet cl. 11, nivel C' };
 
+  // exercițiile de la poziția 7 (geometrie în spațiu) pot fi puse și la poziția 8
+  const fits = (e, p) => e.item === p || (e.item === '7' && p === '8');
+
   /* ---------- state ---------- */
   function uid() { return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function blankTest(name) { return { id: uid(), name, slots: {} }; }
@@ -52,7 +55,7 @@
       };
       POS.forEach(p => {
         const x = get(p);
-        if (x && byId[x] && byId[x].item === p && !seen.has(x)) { slots[p] = x; seen.add(x); }
+        if (x && byId[x] && fits(byId[x], p) && !seen.has(x)) { slots[p] = x; seen.add(x); }
       });
       t.slots = slots;
     });
@@ -68,6 +71,7 @@
   const T = id => S.tests.find(t => t.id === id);
   const active = () => T(S.active) || S.tests[0];
   const filled = t => POS.filter(p => t.slots[p]).length;
+  const posIn = (t, id) => POS.find(p => t.slots[p] === id);
   function usage() {
     const u = {};
     S.tests.forEach(t => POS.forEach(p => { const x = t.slots[p]; if (x) u[x] = t.id; }));
@@ -137,7 +141,7 @@
 
   /* ---------- actions ---------- */
   function addToActive(id) {
-    const t = active(), e = byId[id], it = e.item;
+    const t = active(), e = byId[id], it = fits(e, S.item) ? S.item : e.item;
     const prev = t.slots[it];
     t.slots[it] = id;
     save(); renderAll();
@@ -158,12 +162,14 @@
     toast('Ex. ' + posLabel(it) + ' scos din ' + t.name, 'Anulează', () => { if (!usage()[id] && !t.slots[it]) { t.slots[it] = id; save(); renderAll(); } });
   }
   // mută exercițiul `id` în testul `targetId`; dacă acolo e deja un exercițiu pe aceeași poziție, le schimbă între ele
-  function moveTo(id, targetId) {
-    const from = T(usage()[id]), to = T(targetId), it = byId[id].item;
+  function moveTo(id, targetId, tp) {
+    const from = T(usage()[id]), to = T(targetId);
     if (!from || !to || from === to) return;
+    const fp = posIn(from, id), it = tp || fp;
     const other = to.slots[it];
+    if (other && !fits(byId[other], fp)) { toast('Nu se poate schimba: exercițiul de pe poziția ' + posLabel(it) + ' nu se potrivește pe poziția ' + posLabel(fp)); return; }
     to.slots[it] = id;
-    if (other) from.slots[it] = other; else delete from.slots[it];
+    if (other) from.slots[fp] = other; else delete from.slots[fp];
     save(); renderAll();
     toast(other ? 'Schimbat: ex. ' + posLabel(it) + ' între ' + from.name + ' și ' + to.name : 'Ex. ' + posLabel(it) + ' mutat în ' + to.name);
   }
@@ -182,8 +188,8 @@
     const u = usage(); let n = 0;
     POS.forEach(p => {
       if (t.slots[p]) return;
-      let free = EX.filter(e => e.item === p && !u[e.id] && (S.level === 'all' || e.lvl === S.level));
-      if (!free.length) free = EX.filter(e => e.item === p && !u[e.id]);
+      let free = EX.filter(e => fits(e, p) && !u[e.id] && (S.level === 'all' || e.lvl === S.level));
+      if (!free.length) free = EX.filter(e => fits(e, p) && !u[e.id]);
       if (!free.length) return;
       const pick = free[Math.floor(Math.random() * free.length)];
       t.slots[p] = pick.id; u[pick.id] = t.id; n++;
@@ -240,7 +246,7 @@
     let h = '<div class="itemchips">';
     POS.forEach(p => { h += '<button class="chip' + (p === it ? ' on' : '') + '" data-item="' + p + '">Ex. ' + posLabel(p) + (t.slots[p] ? '<span class="ok">✓</span>' : '') + '</button>'; });
     h += '</div>';
-    const all = EX.filter(e => e.item === it);
+    const all = EX.filter(e => fits(e, it));
     const freeCount = all.filter(e => !u[e.id]).length;
     h += '<div class="colhead"><div class="sec">' + esc(secOf(it).name.split('.')[0]) + '</div><h2>Exercițiul ' + posTitle(it) + '</h2></div>';
     h += '<div class="filters">';
@@ -289,24 +295,31 @@
     math(v);
   }
   function cardClick(id) {
-    const t = active(), u = usage(), where = u[id], it = byId[id].item;
+    const t = active(), u = usage(), where = u[id], e0 = byId[id];
     if (!where) return addToActive(id);
+    const it = where === t.id ? posIn(t, id) : (fits(e0, S.item) ? S.item : e0.item);
     if (where === t.id) {
       return sheet('Ex. ' + posLabel(it) + ' din ' + t.name, [
         { label: 'Scoate-l din test', sub: 'Poziția ' + posLabel(it) + ' rămâne liberă', run: () => removeFromTest(t, it) },
         { label: 'Mută-l / schimbă-l cu alt test', run: () => moveSheet(id) }
       ]);
     }
-    const other = T(where);
+    const other = T(where), fp = posIn(other, id), occ = t.slots[it];
+    if (occ && !fits(byId[occ], fp)) {
+      return sheet('Exercițiul e deja în ' + other.name, [
+        { label: 'Nu se poate schimba', sub: 'Pe poziția ' + posLabel(it) + ' din ' + t.name + ' e un exercițiu care nu se potrivește pe poziția ' + posLabel(fp) + ' din ' + other.name + '. Scoate-l mai întâi.', disabled: true, run: () => {} },
+        { label: 'Deschide ' + other.name, run: () => setActive(other.id, 'test') }
+      ]);
+    }
     sheet('Exercițiul e deja în ' + other.name, [
       { label: t.slots[it] ? 'Schimbă-l cu exercițiul ' + posLabel(it) + ' din ' + t.name : 'Mută-l în ' + t.name, accent: true,
         sub: t.slots[it] ? 'Exercițiul tău actual de pe poziția ' + posLabel(it) + ' trece în ' + other.name : other.name + ' rămâne cu poziția ' + posLabel(it) + ' liberă',
-        run: () => moveTo(id, t.id) },
+        run: () => moveTo(id, t.id, it) },
       { label: 'Deschide ' + other.name, run: () => setActive(other.id, 'test') }
     ]);
   }
   function moveSheet(id) {
-    const from = T(usage()[id]), it = byId[id].item;
+    const from = T(usage()[id]), it = posIn(from, id);
     const opts = S.tests.filter(x => x !== from).map(x => {
       const o = x.slots[it];
       return { label: x.name, sub: o ? 'Schimbă cu ex. ' + posLabel(it) + ' de acolo (' + byId[o].topic + ', ' + shortSrc(byId[o]) + ')' : 'Poziția ' + posLabel(it) + ' e liberă — se mută', run: () => moveTo(id, x.id) };
@@ -366,7 +379,7 @@
     });
     h += '</div>';
     h += '<div class="stats">Exerciții folosite: <b>' + used + '</b> din ' + EX.length + ' · Teste complete: <b>' + complete + '</b><br>';
-    const left = POS.map(p => posLabel(p) + ': ' + EX.filter(e => e.item === p && !u[e.id]).length);
+    const left = POS.map(p => posLabel(p) + ': ' + EX.filter(e => fits(e, p) && !u[e.id]).length);
     h += 'Rămase pe poziții — ' + left.join(' · ') + '</div>';
     h += '<div class="block"><h3>PDF și printare</h3><div class="row"><button class="btn accent small" id="pdfMany">Descarcă mai multe teste în PDF</button>' +
       '<button class="btn small" id="printAll"' + (complete ? '' : ' disabled') + '>Printează testele complete</button></div>' +

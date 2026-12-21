@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 141" width="300" height="141" font-family="Inter,Arial,sans-serif">
+<polygon points="26.0,115.4 201.8,115.4 274.0,77.0 98.2,77.0" fill="rgba(47,111,176,0.10)" stroke="#6d8fb3" stroke-width="1.1" stroke-linejoin="round"/>
+<line x1="89.2" y1="105.1" x2="166.1" y2="105.1" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="166.1" y1="105.1" x2="207.0" y2="83.4" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="89.2" y1="26.0" x2="166.1" y2="105.1" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="89.2" y1="26.0" x2="207.0" y2="83.4" stroke="#3f8f00" stroke-width="2" stroke-linecap="round"/>
+<line x1="89.2" y1="26.0" x2="89.2" y2="105.1" stroke="#3f8f00" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="89.2" y1="26.0" x2="207.0" y2="83.4" stroke="#3f8f00" stroke-width="2" stroke-linecap="round"/>
+<polyline points="89.2,98.1 96.2,98.1 96.2,105.1" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<polyline points="159.1,105.1 165.3,101.8 172.3,101.8" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<text x="288.3" y="75.5" font-size="15" fill="#2f6fb0" text-anchor="middle" font-style="italic">α</text>
+<text x="79.2" y="69.6" font-size="12" fill="#3f8f00" text-anchor="end" font-weight="600">3 cm</text>
+<text x="127.7" y="119.1" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">4 cm</text>
+<text x="191.3" y="107.1" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">12 cm</text>
+<text x="80.2" y="119.1" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">O</text>
+<text x="174.6" y="118.6" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="216.0" y="79.4" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+<text x="80.9" y="22.3" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">M</text>
+</svg>

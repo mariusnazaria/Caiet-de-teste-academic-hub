@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 179" width="300" height="179" font-family="Inter,Arial,sans-serif">
+<polygon points="26.0,152.8 225.9,152.8 274.0,127.2 74.1,127.2" fill="rgba(47,111,176,0.10)" stroke="#6d8fb3" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="26.0,152.8 225.9,152.8 225.9,26.0 26.0,26.0" fill="rgba(88,202,0,0.10)" stroke="#6d8fb3" stroke-width="1.1" stroke-linejoin="round"/>
+<line x1="40.6" y1="152.8" x2="211.3" y2="152.8" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="40.6" y1="152.8" x2="180.9" y2="130.1" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="211.3" y1="152.8" x2="180.9" y2="130.1" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="138.2" y1="45.5" x2="40.6" y2="152.8" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="138.2" y1="45.5" x2="211.3" y2="152.8" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="180.9" y1="130.1" x2="138.2" y2="45.5" stroke="#3f8f00" stroke-width="2" stroke-linecap="round"/>
+<line x1="180.9" y1="130.1" x2="138.2" y2="152.8" stroke="#3f8f00" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="138.2" y1="45.5" x2="138.2" y2="152.8" stroke="#3f8f00" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<polyline points="144.3,149.5 137.3,149.5 131.2,152.8" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<polyline points="138.2,145.8 131.2,145.8 131.2,152.8" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<text x="164.2" y="154.3" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">6 cm</text>
+<text x="128.2" y="103.2" font-size="12" fill="#3f8f00" text-anchor="end" font-weight="600">8 cm</text>
+<text x="29.2" y="161.5" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="222.2" y="163.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+<text x="189.9" y="126.1" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">C</text>
+<text x="138.2" y="169.8" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">H</text>
+<text x="138.2" y="38.5" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">D</text>
+</svg>

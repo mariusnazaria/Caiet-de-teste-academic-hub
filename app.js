@@ -27,7 +27,7 @@
     'Numere și coduri', 'Litere și fișe', 'Zaruri și monede', 'Grupări și repartizări', 'Evenimente independente', 'Probabilitate geometrică',
     'Sume de coeficienți', 'Raportul coeficienților', 'Termeni și coeficienți', 'Termeni raționali/iraționali'
   ];
-  const LEVELS = { u: 'ușor', s: 'standard', a: 'avansat', B: 'caiet, nivel B' };
+  const LEVELS = { u: 'ușor', s: 'standard', a: 'avansat', B: 'caiet cl. 12, nivel B', b11: 'caiet cl. 11, nivel B', c11: 'caiet cl. 11, nivel C' };
 
   /* ---------- state ---------- */
   function uid() { return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -133,7 +133,7 @@
     if (e.subs) return '<div class="ans"><b>Răspuns:</b> ' + e.ans.map((a, i) => '<div>' + 'abc'[i] + ') ' + a + '</div>').join('') + '</div>';
     return '<div class="ans"><b>Răspuns:</b> ' + e.ans + '</div>';
   }
-  const shortSrc = e => (e.src === 'C' ? e.srcLabel : 'sursa: Testul ' + e.src);
+  const shortSrc = e => (e.srcLabel ? e.srcLabel : 'sursa: Testul ' + e.src);
 
   /* ---------- actions ---------- */
   function addToActive(id) {
@@ -245,8 +245,10 @@
     h += '<div class="colhead"><div class="sec">' + esc(secOf(it).name.split('.')[0]) + '</div><h2>Exercițiul ' + posTitle(it) + '</h2></div>';
     h += '<div class="filters">';
     const lv = [['all', 'Toate'], ['u', 'Ușor'], ['s', 'Standard'], ['a', 'Avansat']];
-    if (all.some(e => e.lvl === 'B')) lv.push(['B', 'Caiet geometrie (B)']);
-    if (S.level === 'B' && !all.some(e => e.lvl === 'B')) S.level = 'all';
+    if (all.some(e => e.lvl === 'B')) lv.push(['B', 'Caiet cl. 12 (B)']);
+    if (all.some(e => e.lvl === 'b11')) lv.push(['b11', 'Caiet cl. 11 (B)']);
+    if (all.some(e => e.lvl === 'c11')) lv.push(['c11', 'Caiet cl. 11 (C)']);
+    if (S.level !== 'all' && !all.some(e => e.lvl === S.level)) S.level = 'all';
     lv.forEach(([k, l]) => {
       h += '<button class="fchip' + (S.level === k ? ' on' : '') + '" data-level="' + k + '">' + l + '</button>';
     });
@@ -262,7 +264,7 @@
     shown.forEach(e => (groups[e.topic] = groups[e.topic] || []).push(e));
     Object.keys(groups).sort((a, b) => TOPIC_ORDER.indexOf(a) - TOPIC_ORDER.indexOf(b)).forEach(tp => {
       h += '<details class="topic" open><summary><span>' + esc(tp) + '</span><span class="cnt">' + groups[tp].length + '</span></summary>';
-      groups[tp].sort((a, b) => (a.src === 'C') - (b.src === 'C') || (a.src === 'C' ? 0 : a.src - b.src)).forEach(e => {
+      groups[tp].sort((a, b) => !!a.srcLabel - !!b.srcLabel || (a.srcLabel ? (a.id < b.id ? -1 : a.id > b.id ? 1 : 0) : a.src - b.src)).forEach(e => {
         const where = u[e.id];
         const cls = where === t.id ? ' inactive' : where ? ' other' : '';
         const lv = e.lvl;

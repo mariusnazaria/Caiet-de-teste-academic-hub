@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 151" width="300" height="151" font-family="Inter,Arial,sans-serif">
+<polygon points="26.0,125.4 222.5,125.4 274.0,98.0 77.5,98.0" fill="rgba(47,111,176,0.10)" stroke="#6d8fb3" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="47.4,125.4 201.2,125.4 185.4,111.1 117.0,111.1" fill="rgba(88,202,0,0.12)" stroke="#3f8f00" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<polygon points="47.4,125.4 201.2,125.4 185.4,26.0 117.0,26.0" fill="rgba(47,111,176,0.12)" stroke="#1b1f17" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="26.0" y1="125.4" x2="222.5" y2="125.4" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M45.1,102.2 A24.0,24.0 0 0 1 60.0,114.1" fill="none" stroke="#3f8f00" stroke-width="1.3"/>
+<text x="61.3" y="101.3" font-size="11.5" fill="#3f8f00" text-anchor="middle" font-weight="600">60°</text>
+<text x="287.9" y="96.7" font-size="15" fill="#2f6fb0" text-anchor="middle" font-style="italic">α</text>
+</svg>

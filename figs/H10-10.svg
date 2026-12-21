@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 148" width="300" height="148" font-family="Inter,Arial,sans-serif">
+<polygon points="26.0,122.2 235.1,122.2 274.0,101.5 64.9,101.5" fill="rgba(47,111,176,0.10)" stroke="#6d8fb3" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="26.0,122.2 235.1,122.2 235.1,26.0 26.0,26.0" fill="rgba(88,202,0,0.10)" stroke="#6d8fb3" stroke-width="1.1" stroke-linejoin="round"/>
+<line x1="87.3" y1="105.1" x2="201.6" y2="51.1" stroke="#3f8f00" stroke-width="2" stroke-linecap="round"/>
+<line x1="87.3" y1="105.1" x2="55.3" y2="122.2" stroke="#3f8f00" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="201.6" y1="51.1" x2="201.6" y2="122.2" stroke="#3f8f00" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="55.3" y1="122.2" x2="201.6" y2="122.2" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<polyline points="61.5,118.9 68.5,118.9 62.3,122.2" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<polyline points="201.6,115.2 194.6,115.2 194.6,122.2" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<text x="239.3" y="126.2" font-size="12.5" fill="#1b1f17" text-anchor="middle" font-style="italic">d</text>
+<text x="69.1" y="105.5" font-size="15" fill="#2f6fb0" text-anchor="middle" font-style="italic">α</text>
+<text x="239.3" y="34.2" font-size="15" fill="#2f6fb0" text-anchor="middle" font-style="italic">β</text>
+<text x="66.6" y="108.8" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">3 cm</text>
+<text x="211.6" y="90.6" font-size="12" fill="#3f8f00" text-anchor="start" font-weight="600">4 cm</text>
+<text x="128.5" y="138.2" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">12 cm</text>
+<text x="87.3" y="98.1" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="213.6" y="56.1" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+<text x="46.3" y="136.2" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A₁</text>
+<text x="210.6" y="136.2" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B₁</text>
+</svg>

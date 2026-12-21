@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230" width="300" height="230" font-family="Inter,Arial,sans-serif">
+<polygon points="26.0,181.0 107.6,203.6 274.0,181.0 192.4,158.4" fill="rgba(47,111,176,0.10)" stroke="#6d8fb3" stroke-width="1.1" stroke-linejoin="round"/>
+<line x1="26.0" y1="181.0" x2="107.6" y2="203.6" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="107.6" y1="203.6" x2="274.0" y2="181.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="274.0" y1="181.0" x2="192.4" y2="158.4" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="192.4" y1="158.4" x2="26.0" y2="181.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="150.0" y1="26.0" x2="26.0" y2="181.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="150.0" y1="26.0" x2="107.6" y2="203.6" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="150.0" y1="26.0" x2="274.0" y2="181.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="150.0" y1="26.0" x2="192.4" y2="158.4" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="150.0" y1="26.0" x2="84.7" y2="197.2" stroke="#3f8f00" stroke-width="2" stroke-linecap="round"/>
+<line x1="150.0" y1="26.0" x2="150.0" y2="181.0" stroke="#3f8f00" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="150.0" y1="181.0" x2="84.7" y2="197.2" stroke="#3f8f00" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="26.0" y1="181.0" x2="274.0" y2="181.0" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="107.6" y1="203.6" x2="192.4" y2="158.4" stroke="#1b1f17" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<polyline points="150.0,174.0 143.2,175.7 143.2,182.7" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<text x="236.8" y="195.0" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">10 cm</text>
+<text x="192.3" y="207.2" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">13 cm</text>
+<text x="158.0" y="107.5" font-size="12" fill="#3f8f00" text-anchor="start" font-weight="600">144/13 cm</text>
+<text x="14.0" y="186.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="107.6" y="220.6" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+<text x="285.7" y="188.5" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">C</text>
+<text x="192.4" y="151.4" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">D</text>
+<text x="162.0" y="186.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">O</text>
+<text x="72.7" y="202.2" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">H</text>
+<text x="150.5" y="19.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">M</text>
+</svg>

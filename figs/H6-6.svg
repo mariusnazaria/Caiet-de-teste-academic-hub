@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 159" width="300" height="159" font-family="Inter,Arial,sans-serif">
+<polygon points="26.0,132.7 218.7,132.7 274.0,103.4 81.3,103.4" fill="rgba(47,111,176,0.10)" stroke="#6d8fb3" stroke-width="1.1" stroke-linejoin="round"/>
+<line x1="136.7" y1="26.0" x2="73.1" y2="119.4" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="136.7" y1="26.0" x2="191.1" y2="122.1" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="136.7" y1="26.0" x2="136.7" y2="117.8" stroke="#3f8f00" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<polyline points="136.7,110.8 129.7,111.0 129.7,118.0" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<text x="285.9" y="102.8" font-size="15" fill="#2f6fb0" text-anchor="middle" font-style="italic">α</text>
+<text x="95.0" y="69.9" font-size="12" fill="#3f8f00" text-anchor="end" font-weight="600">13 cm</text>
+<text x="174.4" y="72.1" font-size="12" fill="#3f8f00" text-anchor="start" font-weight="600">15 cm</text>
+<text x="136.3" y="19.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">M</text>
+<text x="136.7" y="134.8" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">O</text>
+<text x="61.1" y="124.4" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="203.1" y="127.1" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+</svg>

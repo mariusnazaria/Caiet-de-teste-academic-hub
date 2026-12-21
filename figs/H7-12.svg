@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 279 230" width="279" height="230" font-family="Inter,Arial,sans-serif">
+<line x1="26.0" y1="204.0" x2="253.3" y2="204.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="75.8" y1="177.5" x2="26.0" y2="204.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="75.8" y1="177.5" x2="253.3" y2="204.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="75.8" y1="26.0" x2="75.8" y2="177.5" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="75.8" y1="26.0" x2="26.0" y2="204.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="75.8" y1="26.0" x2="253.3" y2="204.0" stroke="#1b1f17" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="75.8" y1="26.0" x2="26.0" y2="204.0" stroke="#3f8f00" stroke-width="2" stroke-linecap="round"/>
+<line x1="75.8" y1="26.0" x2="253.3" y2="204.0" stroke="#3f8f00" stroke-width="2" stroke-linecap="round"/>
+<polyline points="32.2,200.7 39.2,200.7 33.0,204.0" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<polyline points="75.8,170.5 69.6,173.8 69.6,180.8" fill="none" stroke="#1b1f17" stroke-width="1.1"/>
+<text x="55.6" y="203.6" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">3 cm</text>
+<text x="139.7" y="219.0" font-size="12" fill="#3f8f00" text-anchor="middle" font-weight="600">12 cm</text>
+<text x="65.8" y="105.8" font-size="12" fill="#3f8f00" text-anchor="end" font-weight="600">4 cm</text>
+<text x="16.3" y="216.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">B</text>
+<text x="264.4" y="213.5" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">C</text>
+<text x="66.8" y="173.5" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">A</text>
+<text x="75.8" y="19.0" font-size="14" fill="#1b1f17" text-anchor="middle" font-style="italic" font-family="Georgia,serif">D</text>
+</svg>
